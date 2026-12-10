@@ -1,0 +1,13 @@
+{
+  "chosen_model": "mlp",
+  "c1_macro_f1": 0.9500499548438923,
+  "c2_macro_f1": 0.977680528541879,
+  "classes": [
+    "app_or_account",
+    "food_quality",
+    "late_delivery",
+    "payment_failure",
+    "refund_status",
+    "wrong_or_missing_item"
+  ]
+}
