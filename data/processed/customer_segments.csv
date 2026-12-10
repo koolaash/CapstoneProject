@@ -1,0 +1,1049 @@
+customer_id,segment
+C0001,High-Value
+C0002,High-Value
+C0003,New Casual
+C0004,New Casual
+C0006,New Casual
+C0010,High-Value
+C0011,Loyal Frequent
+C0012,New Casual
+C0013,High-Value
+C0014,Loyal Frequent
+C0015,New Casual
+C0016,High-Value
+C0019,Loyal Frequent
+C0020,High-Value
+C0021,New Casual
+C0022,High-Value
+C0023,New Casual
+C0024,New Casual
+C0025,New Casual
+C0026,Loyal Frequent
+C0027,Loyal Frequent
+C0028,Loyal Frequent
+C0029,High-Value
+C0030,High-Value
+C0031,Loyal Frequent
+C0032,Loyal Frequent
+C0033,New Casual
+C0034,High-Value
+C0035,Loyal Frequent
+C0036,Loyal Frequent
+C0037,New Casual
+C0038,New Casual
+C0039,New Casual
+C0040,New Casual
+C0042,Loyal Frequent
+C0043,High-Value
+C0044,New Casual
+C0045,New Casual
+C0046,New Casual
+C0047,Loyal Frequent
+C0049,Loyal Frequent
+C0050,New Casual
+C0051,New Casual
+C0053,New Casual
+C0054,Loyal Frequent
+C0055,High-Value
+C0056,Loyal Frequent
+C0057,New Casual
+C0058,New Casual
+C0059,High-Value
+C0060,High-Value
+C0061,New Casual
+C0062,New Casual
+C0063,Loyal Frequent
+C0065,Loyal Frequent
+C0066,High-Value
+C0067,Loyal Frequent
+C0068,New Casual
+C0069,Loyal Frequent
+C0070,High-Value
+C0071,Loyal Frequent
+C0072,High-Value
+C0073,New Casual
+C0074,High-Value
+C0075,New Casual
+C0076,New Casual
+C0077,High-Value
+C0078,New Casual
+C0079,High-Value
+C0080,Loyal Frequent
+C0081,High-Value
+C0082,New Casual
+C0083,Loyal Frequent
+C0084,High-Value
+C0085,New Casual
+C0086,Loyal Frequent
+C0087,Loyal Frequent
+C0088,Loyal Frequent
+C0089,Loyal Frequent
+C0090,Loyal Frequent
+C0091,New Casual
+C0092,Loyal Frequent
+C0093,Loyal Frequent
+C0094,Loyal Frequent
+C0095,New Casual
+C0096,Loyal Frequent
+C0097,High-Value
+C0099,Loyal Frequent
+C0100,Loyal Frequent
+C0101,New Casual
+C0102,Loyal Frequent
+C0103,Loyal Frequent
+C0105,New Casual
+C0106,Loyal Frequent
+C0107,Loyal Frequent
+C0108,High-Value
+C0109,Loyal Frequent
+C0110,Loyal Frequent
+C0111,High-Value
+C0112,New Casual
+C0113,High-Value
+C0115,High-Value
+C0116,Loyal Frequent
+C0117,High-Value
+C0118,Loyal Frequent
+C0119,Loyal Frequent
+C0120,New Casual
+C0121,Loyal Frequent
+C0122,New Casual
+C0123,Loyal Frequent
+C0124,Loyal Frequent
+C0125,Loyal Frequent
+C0126,New Casual
+C0128,Loyal Frequent
+C0129,New Casual
+C0130,High-Value
+C0131,New Casual
+C0132,Loyal Frequent
+C0133,High-Value
+C0134,High-Value
+C0135,New Casual
+C0136,New Casual
+C0137,New Casual
+C0138,High-Value
+C0139,New Casual
+C0141,New Casual
+C0142,New Casual
+C0143,New Casual
+C0144,High-Value
+C0145,New Casual
+C0146,New Casual
+C0148,Loyal Frequent
+C0149,Loyal Frequent
+C0150,Loyal Frequent
+C0151,New Casual
+C0152,New Casual
+C0153,High-Value
+C0154,Loyal Frequent
+C0155,New Casual
+C0156,New Casual
+C0157,Loyal Frequent
+C0158,Loyal Frequent
+C0159,Loyal Frequent
+C0160,High-Value
+C0162,Loyal Frequent
+C0164,New Casual
+C0165,Loyal Frequent
+C0166,Loyal Frequent
+C0167,New Casual
+C0168,High-Value
+C0172,New Casual
+C0173,New Casual
+C0175,Loyal Frequent
+C0178,High-Value
+C0179,Loyal Frequent
+C0180,High-Value
+C0181,Loyal Frequent
+C0183,Loyal Frequent
+C0184,Loyal Frequent
+C0185,New Casual
+C0186,Loyal Frequent
+C0187,Loyal Frequent
+C0188,New Casual
+C0189,High-Value
+C0190,High-Value
+C0191,High-Value
+C0192,New Casual
+C0194,New Casual
+C0195,Loyal Frequent
+C0196,Loyal Frequent
+C0198,New Casual
+C0199,New Casual
+C0200,New Casual
+C0201,Loyal Frequent
+C0202,Loyal Frequent
+C0203,High-Value
+C0204,Loyal Frequent
+C0206,Loyal Frequent
+C0207,New Casual
+C0208,High-Value
+C0212,High-Value
+C0213,Loyal Frequent
+C0214,New Casual
+C0215,Loyal Frequent
+C0216,High-Value
+C0218,Loyal Frequent
+C0219,Loyal Frequent
+C0220,New Casual
+C0221,High-Value
+C0222,New Casual
+C0223,New Casual
+C0224,New Casual
+C0225,Loyal Frequent
+C0226,Loyal Frequent
+C0227,Loyal Frequent
+C0229,New Casual
+C0230,New Casual
+C0231,Loyal Frequent
+C0232,New Casual
+C0233,Loyal Frequent
+C0234,New Casual
+C0236,Loyal Frequent
+C0237,Loyal Frequent
+C0238,High-Value
+C0240,Loyal Frequent
+C0241,New Casual
+C0242,High-Value
+C0243,High-Value
+C0244,High-Value
+C0245,Loyal Frequent
+C0246,High-Value
+C0247,High-Value
+C0248,High-Value
+C0250,Loyal Frequent
+C0251,Loyal Frequent
+C0252,High-Value
+C0253,Loyal Frequent
+C0255,New Casual
+C0256,New Casual
+C0258,Loyal Frequent
+C0259,High-Value
+C0262,High-Value
+C0263,New Casual
+C0264,New Casual
+C0265,High-Value
+C0266,High-Value
+C0267,Loyal Frequent
+C0268,New Casual
+C0269,High-Value
+C0270,Loyal Frequent
+C0271,Loyal Frequent
+C0273,Loyal Frequent
+C0274,New Casual
+C0276,New Casual
+C0279,New Casual
+C0282,New Casual
+C0283,Loyal Frequent
+C0284,New Casual
+C0285,New Casual
+C0288,Loyal Frequent
+C0289,New Casual
+C0290,New Casual
+C0291,New Casual
+C0293,High-Value
+C0294,New Casual
+C0295,High-Value
+C0296,New Casual
+C0297,Loyal Frequent
+C0298,New Casual
+C0299,New Casual
+C0300,New Casual
+C0301,High-Value
+C0302,Loyal Frequent
+C0303,New Casual
+C0304,Loyal Frequent
+C0305,High-Value
+C0306,New Casual
+C0307,New Casual
+C0308,New Casual
+C0309,New Casual
+C0310,Loyal Frequent
+C0313,New Casual
+C0314,New Casual
+C0315,New Casual
+C0316,High-Value
+C0317,New Casual
+C0318,Loyal Frequent
+C0319,New Casual
+C0320,New Casual
+C0321,New Casual
+C0322,New Casual
+C0323,Loyal Frequent
+C0324,High-Value
+C0325,New Casual
+C0326,New Casual
+C0327,Loyal Frequent
+C0328,High-Value
+C0329,High-Value
+C0330,High-Value
+C0331,Loyal Frequent
+C0332,High-Value
+C0333,Loyal Frequent
+C0334,Loyal Frequent
+C0335,New Casual
+C0336,New Casual
+C0337,New Casual
+C0338,New Casual
+C0339,High-Value
+C0340,High-Value
+C0341,New Casual
+C0342,Loyal Frequent
+C0343,New Casual
+C0344,New Casual
+C0345,High-Value
+C0348,Loyal Frequent
+C0349,High-Value
+C0350,High-Value
+C0351,New Casual
+C0352,High-Value
+C0353,High-Value
+C0354,Loyal Frequent
+C0355,Loyal Frequent
+C0356,Loyal Frequent
+C0357,Loyal Frequent
+C0358,High-Value
+C0359,New Casual
+C0361,Loyal Frequent
+C0362,New Casual
+C0363,Loyal Frequent
+C0364,New Casual
+C0365,Loyal Frequent
+C0366,Loyal Frequent
+C0368,New Casual
+C0369,High-Value
+C0370,High-Value
+C0371,Loyal Frequent
+C0372,New Casual
+C0373,Loyal Frequent
+C0374,New Casual
+C0376,Loyal Frequent
+C0377,High-Value
+C0378,New Casual
+C0379,Loyal Frequent
+C0380,High-Value
+C0381,New Casual
+C0382,High-Value
+C0383,Loyal Frequent
+C0384,Loyal Frequent
+C0385,New Casual
+C0386,High-Value
+C0387,New Casual
+C0388,Loyal Frequent
+C0389,Loyal Frequent
+C0390,Loyal Frequent
+C0391,Loyal Frequent
+C0392,High-Value
+C0393,High-Value
+C0394,High-Value
+C0395,High-Value
+C0396,High-Value
+C0397,New Casual
+C0398,Loyal Frequent
+C0399,Loyal Frequent
+C0400,New Casual
+C0401,New Casual
+C0403,High-Value
+C0404,New Casual
+C0406,Loyal Frequent
+C0407,New Casual
+C0408,High-Value
+C0410,Loyal Frequent
+C0411,Loyal Frequent
+C0412,Loyal Frequent
+C0413,New Casual
+C0414,Loyal Frequent
+C0415,High-Value
+C0416,New Casual
+C0417,Loyal Frequent
+C0418,High-Value
+C0419,New Casual
+C0420,Loyal Frequent
+C0421,New Casual
+C0422,High-Value
+C0423,Loyal Frequent
+C0424,New Casual
+C0426,High-Value
+C0427,Loyal Frequent
+C0428,High-Value
+C0430,Loyal Frequent
+C0433,New Casual
+C0434,Loyal Frequent
+C0435,Loyal Frequent
+C0436,New Casual
+C0437,New Casual
+C0438,New Casual
+C0440,New Casual
+C0441,New Casual
+C0442,New Casual
+C0443,Loyal Frequent
+C0444,High-Value
+C0445,Loyal Frequent
+C0446,High-Value
+C0447,New Casual
+C0448,New Casual
+C0449,New Casual
+C0450,Loyal Frequent
+C0451,High-Value
+C0452,High-Value
+C0453,New Casual
+C0454,High-Value
+C0455,New Casual
+C0456,Loyal Frequent
+C0457,New Casual
+C0458,New Casual
+C0459,Loyal Frequent
+C0460,High-Value
+C0461,High-Value
+C0462,High-Value
+C0463,Loyal Frequent
+C0464,High-Value
+C0466,New Casual
+C0467,New Casual
+C0468,Loyal Frequent
+C0469,Loyal Frequent
+C0471,New Casual
+C0473,Loyal Frequent
+C0474,High-Value
+C0475,High-Value
+C0476,High-Value
+C0478,Loyal Frequent
+C0479,Loyal Frequent
+C0480,Loyal Frequent
+C0483,High-Value
+C0484,Loyal Frequent
+C0485,High-Value
+C0486,Loyal Frequent
+C0487,Loyal Frequent
+C0488,Loyal Frequent
+C0489,New Casual
+C0490,Loyal Frequent
+C0491,Loyal Frequent
+C0492,Loyal Frequent
+C0493,New Casual
+C0494,New Casual
+C0495,High-Value
+C0498,Loyal Frequent
+C0499,Loyal Frequent
+C0500,High-Value
+C0501,High-Value
+C0502,Loyal Frequent
+C0503,Loyal Frequent
+C0504,New Casual
+C0506,New Casual
+C0507,High-Value
+C0508,Loyal Frequent
+C0509,Loyal Frequent
+C0510,Loyal Frequent
+C0511,New Casual
+C0512,Loyal Frequent
+C0513,New Casual
+C0514,Loyal Frequent
+C0515,Loyal Frequent
+C0516,New Casual
+C0517,High-Value
+C0519,Loyal Frequent
+C0520,Loyal Frequent
+C0521,New Casual
+C0523,Loyal Frequent
+C0524,High-Value
+C0525,Loyal Frequent
+C0526,High-Value
+C0527,New Casual
+C0528,Loyal Frequent
+C0529,High-Value
+C0530,Loyal Frequent
+C0531,Loyal Frequent
+C0532,High-Value
+C0533,High-Value
+C0534,Loyal Frequent
+C0535,New Casual
+C0536,High-Value
+C0539,Loyal Frequent
+C0540,New Casual
+C0541,New Casual
+C0542,High-Value
+C0543,New Casual
+C0544,New Casual
+C0545,Loyal Frequent
+C0546,Loyal Frequent
+C0547,Loyal Frequent
+C0548,High-Value
+C0549,New Casual
+C0550,Loyal Frequent
+C0551,Loyal Frequent
+C0553,New Casual
+C0555,Loyal Frequent
+C0556,New Casual
+C0557,High-Value
+C0558,High-Value
+C0559,Loyal Frequent
+C0560,Loyal Frequent
+C0561,New Casual
+C0563,Loyal Frequent
+C0564,Loyal Frequent
+C0565,New Casual
+C0566,New Casual
+C0567,High-Value
+C0568,Loyal Frequent
+C0569,High-Value
+C0570,Loyal Frequent
+C0571,New Casual
+C0572,Loyal Frequent
+C0573,New Casual
+C0574,High-Value
+C0575,New Casual
+C0576,Loyal Frequent
+C0578,New Casual
+C0579,New Casual
+C0580,Loyal Frequent
+C0581,Loyal Frequent
+C0582,High-Value
+C0583,New Casual
+C0584,High-Value
+C0586,New Casual
+C0587,Loyal Frequent
+C0588,High-Value
+C0589,Loyal Frequent
+C0590,New Casual
+C0591,Loyal Frequent
+C0592,New Casual
+C0593,Loyal Frequent
+C0594,Loyal Frequent
+C0595,High-Value
+C0596,High-Value
+C0597,Loyal Frequent
+C0598,High-Value
+C0599,Loyal Frequent
+C0600,High-Value
+C0601,High-Value
+C0602,Loyal Frequent
+C0603,High-Value
+C0604,High-Value
+C0606,Loyal Frequent
+C0607,Loyal Frequent
+C0608,New Casual
+C0610,Loyal Frequent
+C0611,Loyal Frequent
+C0612,Loyal Frequent
+C0613,Loyal Frequent
+C0614,High-Value
+C0615,Loyal Frequent
+C0616,Loyal Frequent
+C0617,Loyal Frequent
+C0618,Loyal Frequent
+C0619,New Casual
+C0620,Loyal Frequent
+C0622,New Casual
+C0623,New Casual
+C0624,High-Value
+C0625,High-Value
+C0626,High-Value
+C0627,New Casual
+C0628,Loyal Frequent
+C0629,Loyal Frequent
+C0630,High-Value
+C0631,Loyal Frequent
+C0633,New Casual
+C0634,High-Value
+C0635,High-Value
+C0637,New Casual
+C0638,New Casual
+C0640,New Casual
+C0641,New Casual
+C0642,New Casual
+C0643,High-Value
+C0644,Loyal Frequent
+C0645,Loyal Frequent
+C0646,Loyal Frequent
+C0647,Loyal Frequent
+C0648,High-Value
+C0649,High-Value
+C0650,Loyal Frequent
+C0651,Loyal Frequent
+C0652,New Casual
+C0653,New Casual
+C0654,New Casual
+C0655,New Casual
+C0656,High-Value
+C0657,Loyal Frequent
+C0658,New Casual
+C0659,Loyal Frequent
+C0660,New Casual
+C0661,Loyal Frequent
+C0662,Loyal Frequent
+C0663,New Casual
+C0664,Loyal Frequent
+C0666,Loyal Frequent
+C0667,Loyal Frequent
+C0668,Loyal Frequent
+C0671,Loyal Frequent
+C0672,Loyal Frequent
+C0673,High-Value
+C0674,Loyal Frequent
+C0675,Loyal Frequent
+C0676,New Casual
+C0677,New Casual
+C0678,Loyal Frequent
+C0679,High-Value
+C0680,New Casual
+C0681,Loyal Frequent
+C0682,High-Value
+C0683,New Casual
+C0684,New Casual
+C0686,High-Value
+C0688,New Casual
+C0689,Loyal Frequent
+C0690,New Casual
+C0692,New Casual
+C0693,High-Value
+C0694,High-Value
+C0695,New Casual
+C0696,New Casual
+C0697,New Casual
+C0698,High-Value
+C0699,High-Value
+C0700,New Casual
+C0701,Loyal Frequent
+C0702,High-Value
+C0703,Loyal Frequent
+C0704,New Casual
+C0705,Loyal Frequent
+C0706,High-Value
+C0707,Loyal Frequent
+C0708,High-Value
+C0709,Loyal Frequent
+C0710,New Casual
+C0711,Loyal Frequent
+C0712,New Casual
+C0713,Loyal Frequent
+C0714,New Casual
+C0715,New Casual
+C0716,Loyal Frequent
+C0717,Loyal Frequent
+C0718,New Casual
+C0719,Loyal Frequent
+C0721,New Casual
+C0722,Loyal Frequent
+C0723,Loyal Frequent
+C0724,Loyal Frequent
+C0725,New Casual
+C0726,Loyal Frequent
+C0727,High-Value
+C0728,New Casual
+C0729,High-Value
+C0730,High-Value
+C0732,New Casual
+C0733,Loyal Frequent
+C0734,High-Value
+C0735,New Casual
+C0736,Loyal Frequent
+C0737,Loyal Frequent
+C0738,High-Value
+C0739,New Casual
+C0740,Loyal Frequent
+C0741,Loyal Frequent
+C0742,Loyal Frequent
+C0743,New Casual
+C0744,New Casual
+C0745,New Casual
+C0746,Loyal Frequent
+C0747,High-Value
+C0748,New Casual
+C0749,High-Value
+C0750,New Casual
+C0751,High-Value
+C0752,New Casual
+C0753,High-Value
+C0754,Loyal Frequent
+C0755,Loyal Frequent
+C0756,High-Value
+C0757,New Casual
+C0758,High-Value
+C0759,New Casual
+C0760,High-Value
+C0761,High-Value
+C0762,High-Value
+C0763,High-Value
+C0765,New Casual
+C0766,Loyal Frequent
+C0767,New Casual
+C0768,High-Value
+C0769,High-Value
+C0770,New Casual
+C0772,New Casual
+C0773,Loyal Frequent
+C0774,Loyal Frequent
+C0775,High-Value
+C0776,Loyal Frequent
+C0777,Loyal Frequent
+C0778,New Casual
+C0779,Loyal Frequent
+C0780,Loyal Frequent
+C0781,Loyal Frequent
+C0782,High-Value
+C0783,New Casual
+C0784,Loyal Frequent
+C0786,Loyal Frequent
+C0787,New Casual
+C0788,Loyal Frequent
+C0789,High-Value
+C0790,Loyal Frequent
+C0791,Loyal Frequent
+C0792,Loyal Frequent
+C0793,Loyal Frequent
+C0794,Loyal Frequent
+C0795,New Casual
+C0796,High-Value
+C0797,Loyal Frequent
+C0798,Loyal Frequent
+C0799,High-Value
+C0800,New Casual
+C0802,Loyal Frequent
+C0803,High-Value
+C0804,New Casual
+C0805,New Casual
+C0806,Loyal Frequent
+C0807,New Casual
+C0809,Loyal Frequent
+C0811,High-Value
+C0812,New Casual
+C0813,Loyal Frequent
+C0814,New Casual
+C0815,High-Value
+C0816,New Casual
+C0817,New Casual
+C0818,High-Value
+C0819,New Casual
+C0820,High-Value
+C0821,New Casual
+C0823,New Casual
+C0824,New Casual
+C0825,High-Value
+C0826,New Casual
+C0828,Loyal Frequent
+C0829,Loyal Frequent
+C0830,New Casual
+C0831,High-Value
+C0832,High-Value
+C0833,Loyal Frequent
+C0834,New Casual
+C0837,New Casual
+C0838,Loyal Frequent
+C0839,Loyal Frequent
+C0840,Loyal Frequent
+C0841,New Casual
+C0842,New Casual
+C0843,New Casual
+C0844,Loyal Frequent
+C0845,Loyal Frequent
+C0846,Loyal Frequent
+C0849,High-Value
+C0850,New Casual
+C0851,Loyal Frequent
+C0852,New Casual
+C0853,New Casual
+C0854,High-Value
+C0855,New Casual
+C0856,New Casual
+C0857,High-Value
+C0859,High-Value
+C0860,Loyal Frequent
+C0861,Loyal Frequent
+C0862,New Casual
+C0863,New Casual
+C0864,Loyal Frequent
+C0865,Loyal Frequent
+C0866,New Casual
+C0867,New Casual
+C0868,High-Value
+C0869,New Casual
+C0870,High-Value
+C0871,Loyal Frequent
+C0872,Loyal Frequent
+C0873,High-Value
+C0874,Loyal Frequent
+C0876,New Casual
+C0877,High-Value
+C0878,High-Value
+C0879,New Casual
+C0881,New Casual
+C0882,Loyal Frequent
+C0883,High-Value
+C0884,Loyal Frequent
+C0885,High-Value
+C0886,High-Value
+C0888,Loyal Frequent
+C0889,High-Value
+C0890,Loyal Frequent
+C0892,New Casual
+C0893,High-Value
+C0894,New Casual
+C0895,New Casual
+C0897,Loyal Frequent
+C0898,New Casual
+C0899,Loyal Frequent
+C0900,New Casual
+C0901,High-Value
+C0902,Loyal Frequent
+C0904,High-Value
+C0905,New Casual
+C0906,High-Value
+C0907,New Casual
+C0908,Loyal Frequent
+C0910,High-Value
+C0911,Loyal Frequent
+C0912,New Casual
+C0913,High-Value
+C0914,High-Value
+C0915,Loyal Frequent
+C0917,Loyal Frequent
+C0918,Loyal Frequent
+C0919,New Casual
+C0920,Loyal Frequent
+C0921,Loyal Frequent
+C0922,New Casual
+C0923,Loyal Frequent
+C0924,Loyal Frequent
+C0925,High-Value
+C0926,High-Value
+C0927,Loyal Frequent
+C0928,Loyal Frequent
+C0929,Loyal Frequent
+C0930,New Casual
+C0931,Loyal Frequent
+C0932,New Casual
+C0935,Loyal Frequent
+C0936,Loyal Frequent
+C0937,New Casual
+C0938,High-Value
+C0939,Loyal Frequent
+C0940,New Casual
+C0942,High-Value
+C0943,Loyal Frequent
+C0944,New Casual
+C0945,Loyal Frequent
+C0946,New Casual
+C0947,Loyal Frequent
+C0948,Loyal Frequent
+C0949,High-Value
+C0950,Loyal Frequent
+C0951,Loyal Frequent
+C0952,High-Value
+C0953,New Casual
+C0954,New Casual
+C0955,High-Value
+C0956,New Casual
+C0957,Loyal Frequent
+C0958,New Casual
+C0959,Loyal Frequent
+C0960,New Casual
+C0961,Loyal Frequent
+C0962,High-Value
+C0963,Loyal Frequent
+C0966,Loyal Frequent
+C0967,Loyal Frequent
+C0968,New Casual
+C0969,New Casual
+C0970,New Casual
+C0972,New Casual
+C0973,High-Value
+C0974,New Casual
+C0975,New Casual
+C0976,New Casual
+C0977,Loyal Frequent
+C0978,New Casual
+C0979,New Casual
+C0980,Loyal Frequent
+C0981,Loyal Frequent
+C0982,Loyal Frequent
+C0983,New Casual
+C0984,High-Value
+C0985,Loyal Frequent
+C0987,New Casual
+C0988,New Casual
+C0989,Loyal Frequent
+C0990,New Casual
+C0991,High-Value
+C0992,Loyal Frequent
+C0993,Loyal Frequent
+C0994,Loyal Frequent
+C0995,New Casual
+C0996,New Casual
+C0997,Loyal Frequent
+C0998,Loyal Frequent
+C0999,High-Value
+C1000,Loyal Frequent
+C1002,High-Value
+C1003,Loyal Frequent
+C1004,New Casual
+C1005,Loyal Frequent
+C1006,New Casual
+C1007,New Casual
+C1008,High-Value
+C1009,Loyal Frequent
+C1010,Loyal Frequent
+C1011,High-Value
+C1014,Loyal Frequent
+C1015,Loyal Frequent
+C1016,New Casual
+C1017,Loyal Frequent
+C1018,Loyal Frequent
+C1019,Loyal Frequent
+C1020,New Casual
+C1021,High-Value
+C1022,High-Value
+C1023,Loyal Frequent
+C1024,New Casual
+C1025,High-Value
+C1027,High-Value
+C1028,High-Value
+C1030,High-Value
+C1031,High-Value
+C1033,Loyal Frequent
+C1034,New Casual
+C1035,Loyal Frequent
+C1036,New Casual
+C1038,Loyal Frequent
+C1039,Loyal Frequent
+C1040,New Casual
+C1041,Loyal Frequent
+C1043,New Casual
+C1044,Loyal Frequent
+C1045,High-Value
+C1046,New Casual
+C1047,Loyal Frequent
+C1048,Loyal Frequent
+C1049,Loyal Frequent
+C1050,Loyal Frequent
+C1051,New Casual
+C1052,New Casual
+C1053,Loyal Frequent
+C1054,Loyal Frequent
+C1056,High-Value
+C1058,Loyal Frequent
+C1059,High-Value
+C1061,New Casual
+C1062,High-Value
+C1063,High-Value
+C1064,Loyal Frequent
+C1065,New Casual
+C1066,Loyal Frequent
+C1067,High-Value
+C1068,New Casual
+C1069,Loyal Frequent
+C1070,Loyal Frequent
+C1071,High-Value
+C1072,New Casual
+C1074,Loyal Frequent
+C1075,New Casual
+C1076,High-Value
+C1077,High-Value
+C1078,Loyal Frequent
+C1079,High-Value
+C1080,Loyal Frequent
+C1082,Loyal Frequent
+C1083,High-Value
+C1084,Loyal Frequent
+C1085,High-Value
+C1086,Loyal Frequent
+C1087,New Casual
+C1088,High-Value
+C1089,New Casual
+C1090,New Casual
+C1091,New Casual
+C1092,New Casual
+C1093,High-Value
+C1094,Loyal Frequent
+C1095,Loyal Frequent
+C1096,Loyal Frequent
+C1097,High-Value
+C1098,Loyal Frequent
+C1101,New Casual
+C1102,Loyal Frequent
+C1103,High-Value
+C1104,High-Value
+C1105,New Casual
+C1106,New Casual
+C1107,New Casual
+C1110,New Casual
+C1111,High-Value
+C1113,Loyal Frequent
+C1114,Loyal Frequent
+C1115,Loyal Frequent
+C1116,Loyal Frequent
+C1118,High-Value
+C1119,New Casual
+C1120,Loyal Frequent
+C1121,Loyal Frequent
+C1122,New Casual
+C1123,High-Value
+C1124,High-Value
+C1125,New Casual
+C1126,Loyal Frequent
+C1127,Loyal Frequent
+C1128,New Casual
+C1129,New Casual
+C1131,High-Value
+C1132,Loyal Frequent
+C1134,Loyal Frequent
+C1135,Loyal Frequent
+C1138,Loyal Frequent
+C1139,New Casual
+C1140,Loyal Frequent
+C1141,New Casual
+C1142,High-Value
+C1143,Loyal Frequent
+C1144,New Casual
+C1145,Loyal Frequent
+C1146,New Casual
+C1147,Loyal Frequent
+C1148,New Casual
+C1149,New Casual
+C1151,High-Value
+C1152,Loyal Frequent
+C1153,Loyal Frequent
+C1154,Loyal Frequent
+C1155,Loyal Frequent
+C1156,Loyal Frequent
+C1157,Loyal Frequent
+C1159,High-Value
+C1160,New Casual
+C1161,High-Value
+C1162,High-Value
+C1163,New Casual
+C1164,High-Value
+C1165,High-Value
+C1166,Loyal Frequent
+C1167,New Casual
+C1168,High-Value
+C1170,New Casual
+C1171,Loyal Frequent
+C1172,New Casual
+C1173,New Casual
+C1174,New Casual
+C1177,New Casual
+C1178,High-Value
+C1179,New Casual
+C1180,New Casual
+C1181,Loyal Frequent
+C1182,New Casual
+C1183,Loyal Frequent
+C1184,High-Value
+C1185,High-Value
+C1186,New Casual
+C1187,Loyal Frequent
+C1188,High-Value
+C1189,New Casual
+C1190,Loyal Frequent
+C1191,Loyal Frequent
+C1192,High-Value
+C1193,High-Value
+C1194,High-Value
+C1195,New Casual
+C1196,New Casual
+C1197,High-Value
+C1198,High-Value
+C1199,Loyal Frequent
+C1200,New Casual
