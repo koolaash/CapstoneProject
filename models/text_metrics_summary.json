@@ -1,0 +1,407 @@
+{
+  "n_rows": 900,
+  "category_counts": {
+    "refund_status": 150,
+    "wrong_or_missing_item": 150,
+    "payment_failure": 150,
+    "late_delivery": 150,
+    "app_or_account": 150,
+    "food_quality": 150
+  },
+  "train_size": 720,
+  "test_size": 180,
+  "classes": [
+    "app_or_account",
+    "food_quality",
+    "late_delivery",
+    "payment_failure",
+    "refund_status",
+    "wrong_or_missing_item"
+  ],
+  "bow": {
+    "vocab_size": 173,
+    "shape": [
+      900,
+      173
+    ],
+    "zero_pct": 96.1926782273603
+  },
+  "tfidf": {
+    "vocab_size": 173,
+    "shape": [
+      900,
+      173
+    ],
+    "zero_pct": 96.1926782273603
+  },
+  "classifier_1": {
+    "macro_f1": 0.9500499548438923,
+    "accuracy": 0.95,
+    "report": {
+      "app_or_account": {
+        "precision": 0.9032258064516129,
+        "recall": 0.9333333333333333,
+        "f1-score": 0.9180327868852459,
+        "support": 30.0
+      },
+      "food_quality": {
+        "precision": 1.0,
+        "recall": 0.9333333333333333,
+        "f1-score": 0.9655172413793104,
+        "support": 30.0
+      },
+      "late_delivery": {
+        "precision": 0.9354838709677419,
+        "recall": 0.9666666666666667,
+        "f1-score": 0.9508196721311475,
+        "support": 30.0
+      },
+      "payment_failure": {
+        "precision": 0.9375,
+        "recall": 1.0,
+        "f1-score": 0.967741935483871,
+        "support": 30.0
+      },
+      "refund_status": {
+        "precision": 1.0,
+        "recall": 0.9,
+        "f1-score": 0.9473684210526315,
+        "support": 30.0
+      },
+      "wrong_or_missing_item": {
+        "precision": 0.9354838709677419,
+        "recall": 0.9666666666666667,
+        "f1-score": 0.9508196721311475,
+        "support": 30.0
+      },
+      "accuracy": 0.95,
+      "macro avg": {
+        "precision": 0.9519489247311829,
+        "recall": 0.9500000000000001,
+        "f1-score": 0.9500499548438923,
+        "support": 180.0
+      },
+      "weighted avg": {
+        "precision": 0.9519489247311828,
+        "recall": 0.95,
+        "f1-score": 0.9500499548438922,
+        "support": 180.0
+      }
+    },
+    "confusion_matrix": {
+      "app_or_account": {
+        "app_or_account": 28,
+        "food_quality": 0,
+        "late_delivery": 1,
+        "payment_failure": 1,
+        "refund_status": 0,
+        "wrong_or_missing_item": 0
+      },
+      "food_quality": {
+        "app_or_account": 1,
+        "food_quality": 28,
+        "late_delivery": 0,
+        "payment_failure": 0,
+        "refund_status": 0,
+        "wrong_or_missing_item": 1
+      },
+      "late_delivery": {
+        "app_or_account": 1,
+        "food_quality": 0,
+        "late_delivery": 29,
+        "payment_failure": 0,
+        "refund_status": 0,
+        "wrong_or_missing_item": 0
+      },
+      "payment_failure": {
+        "app_or_account": 0,
+        "food_quality": 0,
+        "late_delivery": 0,
+        "payment_failure": 30,
+        "refund_status": 0,
+        "wrong_or_missing_item": 0
+      },
+      "refund_status": {
+        "app_or_account": 1,
+        "food_quality": 0,
+        "late_delivery": 0,
+        "payment_failure": 1,
+        "refund_status": 27,
+        "wrong_or_missing_item": 1
+      },
+      "wrong_or_missing_item": {
+        "app_or_account": 0,
+        "food_quality": 0,
+        "late_delivery": 1,
+        "payment_failure": 0,
+        "refund_status": 0,
+        "wrong_or_missing_item": 29
+      }
+    }
+  },
+  "classifier_2": {
+    "macro_f1": 0.977680528541879,
+    "accuracy": 0.9777777777777777,
+    "report": {
+      "app_or_account": {
+        "precision": 0.9666666666666667,
+        "recall": 0.9666666666666667,
+        "f1-score": 0.9666666666666667,
+        "support": 30.0
+      },
+      "food_quality": {
+        "precision": 1.0,
+        "recall": 0.9666666666666667,
+        "f1-score": 0.9830508474576272,
+        "support": 30.0
+      },
+      "late_delivery": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 30.0
+      },
+      "payment_failure": {
+        "precision": 0.967741935483871,
+        "recall": 1.0,
+        "f1-score": 0.9836065573770492,
+        "support": 30.0
+      },
+      "refund_status": {
+        "precision": 0.9655172413793104,
+        "recall": 0.9333333333333333,
+        "f1-score": 0.9491525423728814,
+        "support": 30.0
+      },
+      "wrong_or_missing_item": {
+        "precision": 0.967741935483871,
+        "recall": 1.0,
+        "f1-score": 0.9836065573770492,
+        "support": 30.0
+      },
+      "accuracy": 0.9777777777777777,
+      "macro avg": {
+        "precision": 0.9779446298356199,
+        "recall": 0.9777777777777779,
+        "f1-score": 0.977680528541879,
+        "support": 180.0
+      },
+      "weighted avg": {
+        "precision": 0.9779446298356198,
+        "recall": 0.9777777777777777,
+        "f1-score": 0.9776805285418788,
+        "support": 180.0
+      }
+    },
+    "confusion_matrix": {
+      "app_or_account": {
+        "app_or_account": 29,
+        "food_quality": 0,
+        "late_delivery": 0,
+        "payment_failure": 1,
+        "refund_status": 0,
+        "wrong_or_missing_item": 0
+      },
+      "food_quality": {
+        "app_or_account": 0,
+        "food_quality": 29,
+        "late_delivery": 0,
+        "payment_failure": 0,
+        "refund_status": 1,
+        "wrong_or_missing_item": 0
+      },
+      "late_delivery": {
+        "app_or_account": 0,
+        "food_quality": 0,
+        "late_delivery": 30,
+        "payment_failure": 0,
+        "refund_status": 0,
+        "wrong_or_missing_item": 0
+      },
+      "payment_failure": {
+        "app_or_account": 0,
+        "food_quality": 0,
+        "late_delivery": 0,
+        "payment_failure": 30,
+        "refund_status": 0,
+        "wrong_or_missing_item": 0
+      },
+      "refund_status": {
+        "app_or_account": 1,
+        "food_quality": 0,
+        "late_delivery": 0,
+        "payment_failure": 0,
+        "refund_status": 28,
+        "wrong_or_missing_item": 1
+      },
+      "wrong_or_missing_item": {
+        "app_or_account": 0,
+        "food_quality": 0,
+        "late_delivery": 0,
+        "payment_failure": 0,
+        "refund_status": 0,
+        "wrong_or_missing_item": 30
+      }
+    },
+    "loss_history": [
+      [
+        10,
+        1.7331935167312622
+      ],
+      [
+        20,
+        1.5863018035888672
+      ],
+      [
+        30,
+        1.3073289394378662
+      ],
+      [
+        40,
+        0.9200270175933838
+      ],
+      [
+        50,
+        0.5817839503288269
+      ],
+      [
+        60,
+        0.37269213795661926
+      ],
+      [
+        70,
+        0.24982713162899017
+      ],
+      [
+        80,
+        0.1762124001979828
+      ],
+      [
+        90,
+        0.15562836825847626
+      ],
+      [
+        100,
+        0.13089317083358765
+      ],
+      [
+        110,
+        0.11047036200761795
+      ],
+      [
+        120,
+        0.09300191700458527
+      ]
+    ],
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "epochs": 120
+  },
+  "chosen_model": "mlp",
+  "misclassified": [
+    {
+      "ticket_id": "T0596",
+      "text": "Cancelled my order last week and the money has not returned, also they packed the wrong item and forgot the extra side, this is urgent!!!",
+      "true": "refund_status",
+      "predicted": "wrong_or_missing_item",
+      "confidence": 0.4155875805641905,
+      "classifier": "Classifier 1 (TF-IDF + LogReg)"
+    },
+    {
+      "ticket_id": "T0596",
+      "text": "Cancelled my order last week and the money has not returned, also they packed the wrong item and forgot the extra side, this is urgent!!!",
+      "true": "refund_status",
+      "predicted": "wrong_or_missing_item",
+      "confidence": 0.6864740252494812,
+      "classifier": "Classifier 2 (MiniLM + PyTorch MLP)"
+    },
+    {
+      "ticket_id": "T0547",
+      "text": "refund shows processed but I have not received it in my bank, also transaction declined error but balance reduced, thanks",
+      "true": "refund_status",
+      "predicted": "payment_failure",
+      "confidence": 0.5678515000482649,
+      "classifier": "Classifier 1 (TF-IDF + LogReg)"
+    },
+    {
+      "ticket_id": "T0514",
+      "text": "cancelled my order last week and the money has not returned, also the app crashes every time I open the cart, thanks order #ORD000755 @support #worstservice",
+      "true": "refund_status",
+      "predicted": "app_or_account",
+      "confidence": 0.47265182987294574,
+      "classifier": "Classifier 1 (TF-IDF + LogReg)"
+    },
+    {
+      "ticket_id": "T0514",
+      "text": "cancelled my order last week and the money has not returned, also the app crashes every time I open the cart, thanks order #ORD000755 @support #worstservice",
+      "true": "refund_status",
+      "predicted": "app_or_account",
+      "confidence": 0.5086627006530762,
+      "classifier": "Classifier 2 (MiniLM + PyTorch MLP)"
+    },
+    {
+      "ticket_id": "T0177",
+      "text": "MY COLD COFFEE WAS NOT IN THE PACKAGE AT ALL, ALSO THE DELIVERY PARTNER IS TAKING FOREVER AND THE TRACKER IS STUCK order #ORD000288 @support #worstservice",
+      "true": "wrong_or_missing_item",
+      "predicted": "late_delivery",
+      "confidence": 0.5013092073173312,
+      "classifier": "Classifier 1 (TF-IDF + LogReg)"
+    },
+    {
+      "ticket_id": "T0646",
+      "text": "The food was cold and tasted stale when it arrived, also i was promised a refund but nothing has come back to my account, this is urgent!!!",
+      "true": "food_quality",
+      "predicted": "refund_status",
+      "confidence": 0.6779337525367737,
+      "classifier": "Classifier 2 (MiniLM + PyTorch MLP)"
+    },
+    {
+      "ticket_id": "T0744",
+      "text": "FOUND A HAIR IN MY BUTTER NAAN, THIS IS UNHYGIENIC, ALSO THE APP CRASHES EVERY TIME I OPEN THE CART",
+      "true": "food_quality",
+      "predicted": "app_or_account",
+      "confidence": 0.4660507932076196,
+      "classifier": "Classifier 1 (TF-IDF + LogReg)"
+    },
+    {
+      "ticket_id": "T0091",
+      "text": "the delivery partner is taking forever and the tracker is stuck, also the promo code field does not load and the screen goes blank",
+      "true": "late_delivery",
+      "predicted": "app_or_account",
+      "confidence": 0.5990062481200917,
+      "classifier": "Classifier 1 (TF-IDF + LogReg)"
+    },
+    {
+      "ticket_id": "T0836",
+      "text": "kyc verification is stuck and I cannot continue, also the delivery partner is taking forever and the tracker is stuck",
+      "true": "app_or_account",
+      "predicted": "late_delivery",
+      "confidence": 0.4535947304940657,
+      "classifier": "Classifier 1 (TF-IDF + LogReg)"
+    },
+    {
+      "ticket_id": "T0685",
+      "text": "the masala dosa was spilled everywhere and the packing was leaking, also the item I paid for is missing in the delivery order #ORD001101",
+      "true": "food_quality",
+      "predicted": "wrong_or_missing_item",
+      "confidence": 0.5727154195086828,
+      "classifier": "Classifier 1 (TF-IDF + LogReg)"
+    },
+    {
+      "ticket_id": "T0756",
+      "text": "unable to update my delivery address in the application, also the wallet payment did not go through yet money is gone order #ORD001761",
+      "true": "app_or_account",
+      "predicted": "payment_failure",
+      "confidence": 0.4486869422700417,
+      "classifier": "Classifier 1 (TF-IDF + LogReg)"
+    },
+    {
+      "ticket_id": "T0756",
+      "text": "unable to update my delivery address in the application, also the wallet payment did not go through yet money is gone order #ORD001761",
+      "true": "app_or_account",
+      "predicted": "payment_failure",
+      "confidence": 0.6068971753120422,
+      "classifier": "Classifier 2 (MiniLM + PyTorch MLP)"
+    }
+  ]
+}
