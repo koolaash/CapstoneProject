@@ -133,7 +133,6 @@ if __name__ == "__main__":
     print(f"Verified 20 orders: max |predict_batch - predict_one| = {max_diff:.3e}")
     assert max_diff < 1e-9, f"Parity check failed: {max_diff}"
 
-    # Clean up temporary verification files
     in_csv.unlink()
     out_csv.unlink()
     tmp_dir.rmdir()
