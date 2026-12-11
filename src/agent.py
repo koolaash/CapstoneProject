@@ -107,7 +107,7 @@ def run_agent(message: str, session: Memory | None = None) -> dict[str, Any]:
 
     trace: list[dict[str, Any]] = []
 
-    # 1. PERCEIVE & VALIDATE
+    # Reject empty messages or malformed order IDs before touching any tools.
     raw_msg = "" if message is None else str(message)
     msg = raw_msg.strip()
     if not msg:
@@ -126,7 +126,7 @@ def run_agent(message: str, session: Memory | None = None) -> dict[str, Any]:
             "trace": trace,
         }
 
-    # Recall relevant past turns BEFORE adding the current user turn
+    # Recall past turns before logging the current message so it doesn't match itself.
     recalled = session.recall(msg, k=2)
     session.add_turn("user", msg)
 
@@ -134,12 +134,11 @@ def run_agent(message: str, session: Memory | None = None) -> dict[str, Any]:
     explicit_order_ids = VALID_ORDER_RE.findall(msg)
     remembered_order_id = session.get_fact("order_id")
 
-    # 2. REASON & ACT
     chunks: list[dict[str, str]] = []
     history_items = _build_memory_history(session, recalled)
 
     if _is_memory_question(lower_msg):
-        # Memory-first routing: place [MEMORY] as the FIRST Context chunk
+        # Put [MEMORY] first so mock_llm answers from stored facts or recalled turns.
         if "ask" in lower_msg or "earlier" in lower_msg or "before" in lower_msg:
             if recalled:
                 top_rec = recalled[0]

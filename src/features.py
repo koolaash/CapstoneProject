@@ -20,11 +20,7 @@ def build_features(
     df: pd.DataFrame,
     output_path: str | Path | None = FEATURES_ORDERS_PATH,
 ) -> pd.DataFrame:
-    """Create temporal, delivery-delay, value, ordinal, and one-hot features.
-
-    Expects a cleaned orders DataFrame (such as the output of ``clean_orders``).
-    Does NOT apply feature scaling so downstream train/test splits remain leak-free.
-    """
+    """Build time, delay, value, distance-band, ordinal, and one-hot features (no scaling)."""
     feat = df.copy()
 
     order_dt = pd.to_datetime(feat["order_date"])

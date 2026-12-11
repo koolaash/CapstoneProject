@@ -13,17 +13,15 @@ CLEAN_ORDERS_PATH = Path("data/processed/orders_clean.csv")
 
 
 def read_orders(path: str | Path = RAW_ORDERS_PATH) -> pd.DataFrame:
-    """Load the orders CSV file into a pandas DataFrame."""
     return pd.read_csv(path)
 
 
 def read_tickets(path: str | Path = RAW_TICKETS_PATH) -> pd.DataFrame:
-    """Load the support tickets CSV file into a pandas DataFrame."""
     return pd.read_csv(path)
 
 
 def audit_orders(df: pd.DataFrame) -> dict[str, Any]:
-    """Return structural and statistical audit metrics for an orders DataFrame."""
+    """Return shape, dtypes, missing counts, duplicate count, and numeric summary."""
     return {
         "shape": df.shape,
         "dtypes": df.dtypes,
@@ -37,14 +35,7 @@ def clean_orders(
     df: pd.DataFrame,
     output_path: str | Path | None = CLEAN_ORDERS_PATH,
 ) -> pd.DataFrame:
-    """Clean raw orders, impute missing values, flag high-value outliers, and save CSV.
-
-    Steps:
-    1. Drop exact duplicate rows, keeping the first occurrence.
-    2. Parse ``order_date`` with explicit ``%d-%m-%Y`` format.
-    3. Impute missing ``restaurant_rating`` and ``customer_age`` with their medians.
-    4. Flag ``order_value_inr`` outliers using the 1.5 * IQR rule in ``is_high_value_order``.
-    """
+    """Deduplicate raw orders, impute missing rating/age with medians, and flag IQR outliers."""
     cleaned = df.drop_duplicates(keep="first").copy()
     cleaned["order_date"] = pd.to_datetime(cleaned["order_date"], format="%d-%m-%Y")
 
