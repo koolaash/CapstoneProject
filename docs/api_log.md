@@ -310,12 +310,12 @@ Evaluated with `model_v2` (`models/model_v2.pkl`) on cleaned orders from `data/p
 
 | Mode | Workload | Total Time | Per-Order Time |
 |---|---|---:|---:|
-| Real-time (`predict_one`) | 100 sequential single-order calls | 2.5705 s | 25.705 ms |
-| Batch (`predict_batch`) | 1 vectorized call over all 4,000 orders | 0.1043 s | 0.0261 ms |
+| Real-time (`predict_one`) | 100 sequential single-order calls | 1.2045 s | 12.045 ms |
+| Batch (`predict_batch`) | 1 vectorized call over all 4,000 orders | 0.0564 s | 0.0141 ms |
 
-- **Per-order speedup:** Batch inference is **985.5×** faster per order (`0.0261 ms` vs. `25.705 ms`) because `predict_batch` loads `model_v2.pkl` and `customer_segments.csv` once and runs vectorized pandas/XGBoost operations across all rows, whereas `predict_one` repeats artifact loading and single-row DataFrame construction per call.
+- **Per-order speedup:** Batch inference is **854.3x** faster per order (`0.0141 ms` vs. `12.045 ms`) because `predict_batch` runs vectorized pandas and XGBoost operations over all 4,000 rows in one pass, whereas `predict_one` pays single-row DataFrame construction and feature-engineering overhead on each call (even with model and segment maps cached in memory).
 - **In-memory parity check:** Comparing `predict_batch` against `predict_one` on 20 orders yielded a maximum absolute probability difference of **`0.000e+00`** (strictly `< 1e-9`).
 
 ### Care Use Cases by Serving Mode
 
-Real-time mode (`POST /predict-risk`, `POST /triage`, `POST /ask`) should be used for live customer interactions—such as instant ticket routing when a user submits a complaint, live care-agent chat with per-session memory, and on-demand refund-risk checks during active order escalations—because each call returns in tens of milliseconds. Batch mode (`predict_batch`) should be used for scheduled nightly or hourly risk scoring across thousands of completed orders, proactive outreach queues, and operational SLA dashboards, where amortizing model loading and feature engineering delivers nearly 1,000× higher throughput per order.
+Real-time mode (`POST /predict-risk`, `POST /triage`, `POST /ask`) fits live customer interactions such as instant ticket routing when a complaint arrives, multi-turn care chat with session memory, and on-demand refund-risk checks during an escalation, since each call finishes in tens of milliseconds. Batch mode (`predict_batch`) fits scheduled nightly or hourly risk scoring across thousands of completed orders, proactive outreach lists, and operational SLA dashboards, where vectorized processing gives ~850x higher throughput per order.

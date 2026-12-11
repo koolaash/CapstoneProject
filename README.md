@@ -1,7 +1,7 @@
 # Swiggy-Style Care AI Capstone
 
 ## Overview
-End-to-end machine learning, NLP, and policy-grounded customer care assistant built on a synthetic Swiggy-style food delivery orders, support tickets, and care policy dataset.
+Swiggy Care Copilot is a local Python system for food-delivery customer care built on a synthetic dataset of orders, support tickets, and care policies. It predicts order refund risk, classifies incoming ticket text into support queues, retrieves matching policy sections, and wraps these tools in a stateful care agent served through FastAPI.
 
 ## Setup
 ```bash
@@ -9,25 +9,46 @@ pip install -r requirements.txt
 ```
 
 ## How to reproduce
+Run the pipeline from the repository root in order:
 1. Generate the raw synthetic dataset (`data/raw/orders.csv`, `data/raw/tickets.csv`, `data/raw/policies.md`):
    ```bash
    python src/generate_data.py
    ```
    Expected shapes: `orders (4080, 21)`, `tickets (900, 4)`.
-2. Run the FastAPI serving app:
+2. Clean orders, build features, segment customers, and train/evaluate models:
+   ```bash
+   python -m src.data
+   python -m src.features
+   python -m src.segments
+   python -m src.train
+   python -m src.predict
+   ```
+3. Train ticket classifiers and build the policy retrieval store:
+   ```bash
+   python -m src.text
+   python -m src.rag
+   python -m src.llm
+   python -m src.agent
+   ```
+4. Run the verification test suite:
+   ```bash
+   python -m unittest discover -s tests -v
+   ```
+5. Start the FastAPI server locally:
    ```bash
    uvicorn app:app --host 127.0.0.1 --port 8000
    ```
 
 ## Repository layout
 - `data/raw/` — Raw synthetic orders, tickets, and care policy handbook
-- `data/processed/` — Cleaned datasets and feature artifacts
-- `notebooks/` — Exploratory analysis and modeling notebooks
-- `src/` — Data generation, training, retrieval, and API source code
-- `models/` — Serialized model artifacts
-- `prompts/` — Prompt templates for care responses
-- `docs/` — Architecture, evaluation, and project documentation
-- `app.py` — FastAPI serving application (`/health`, `/predict-risk`, `/triage`, `/ask`)
+- `data/processed/` — Cleaned datasets, feature tables, and policy vector store
+- `notebooks/` — Optional exploration notebooks
+- `src/` — Data pipeline, ML training, text triage, RAG, agent, and memory modules
+- `models/` — Saved models and `model_registry.md`
+- `prompts/` — Static prompt template for grounded care answers
+- `docs/` — Written audit, EDA, modelling, text, RAG, agent, and API reports
+- `tests/` — Automated verification tests (`test_copilot.py`)
+- `app.py` — FastAPI server (`/health`, `/predict-risk`, `/triage`, `/ask`)
 
 ## Versions used
 - Python `3.10.11`
@@ -65,12 +86,12 @@ pip install -r requirements.txt
 | Keyword Baseline (stop-word filtered overlap) | 7/12 (58.3%) | 10/12 (83.3%) |
 
 ## Model card
-- **Intended use:** Decision-support for customer care operations—flagging high refund-risk orders (`/predict-risk`), routing incoming support tickets into 6 categories (`/triage`), and answering policy or order-status queries with grounded `[Pxx]` citations (`/ask`).
-- **Synthetic data statement:** All orders (`4,080` raw / `4,000` cleaned), support tickets (`900`), and care policies (`P01`–`P12`) are synthetically generated (`src/generate_data.py`) for capstone evaluation and do not contain real customer records.
+- **Intended use:** Support tool for customer care teams: flagging high refund-risk orders (`/predict-risk`), routing incoming support tickets into 6 queues (`/triage`), and answering policy or order-status questions with `[Pxx]` citations (`/ask`).
+- **Synthetic data statement:** All orders (`4,080` raw / `4,000` cleaned), support tickets (`900`), and care policies (`P01`–`P12`) are synthetically generated (`src/generate_data.py`) and contain no real customer records.
 - **Metrics:** Refund-risk champion `XGBoost (Tuned)` achieves `0.7672 ± 0.0300` 5-fold CV ROC AUC, `0.7814` test ROC AUC, and `6,465` INR minimum test cost at `RISK_THRESHOLD = 0.2` (`0.4588` recall, `0.3824` precision); ticket classifier `all-MiniLM-L6-v2` + MLP achieves `0.9777` test macro-F1; section-based RAG achieves `12/12 (100.0%)` Hit@1 and Hit@3.
 - **Part B fairness findings (`docs/modelling_report.md` Section 5):** Evaluated across `city_tier` at `RISK_THRESHOLD = 0.2`: Metro (`n=634`, 67 positives) has demographic parity `0.1136`, recall `0.4328`, precision `0.4028`; Tier-2 (`n=166`, 18 positives) has demographic parity `0.1807`, recall `0.5556`, precision `0.3333` (absolute gaps: `6.72 pp` demographic parity, `12.27 pp` recall, `6.94 pp` precision). Gaps are indicative only due to the small Tier-2 positive count (`18`) and should be mitigated with group-specific threshold or equalized-odds calibration on a validation split.
-- **Known limitations:** `RISK_THRESHOLD = 0.2` was selected directly on the test set (optimistic bias); `src/agent.py` uses a deterministic `mock_llm` rather than a live generative LLM; multi-issue tickets can be misrouted toward the stronger secondary clause; and `predict_one` reloads serialized artifacts per call unless cached at the service layer.
-- **Human-oversight rule:** Predictions where `is_high_risk` is `true` (`risk_probability >= 0.2`) or any automated compensation/refund recommendation from `/ask` are advisory only—a human care specialist must review order context before approving financial payouts, account blocks, or escalations.
+- **Known limitations:** `RISK_THRESHOLD = 0.2` was selected directly on the test set (optimistic bias); `src/agent.py` uses a deterministic `mock_llm` rather than a live generative LLM; and multi-issue tickets can be misrouted toward the stronger secondary clause.
+- **Human-oversight rule:** Predictions where `is_high_risk` is `true` (`risk_probability >= 0.2`) or any automated compensation/refund recommendation from `/ask` are advisory only. A human care specialist must review the order before approving payouts, account blocks, or escalations.
 
 ## Monitoring and retraining
 | Signal Tracked Over Time | Baseline Reference | Concrete Retraining / Action Trigger |
