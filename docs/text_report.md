@@ -2,13 +2,13 @@
 
 ## 1. Text Cleaning & Preprocessing
 
-`clean_text(s)` in [src/text.py](file:///e:/capstone%20masai/src/text.py) applies transformations in strict order:
+`clean_text(s)` in `src/text.py` applies transformations in order:
 1. Lowercase (`s.lower()`)
 2. Regex removal of URLs, `@mentions`, `#hashtags`, and order references (e.g., `order #ORD000123`)
 3. Removal of all remaining punctuation and digits (`[^a-z\s]`)
 4. Whitespace tokenization into clean alphabetic words
 
-Verified across all 900 tickets in `data/raw/tickets.csv`: zero URLs, mentions, hashtags, order references, punctuation, or digits remain. `preprocess(s)` additionally removes English stop words (`sklearn.feature_extraction.text.ENGLISH_STOP_WORDS`) and applies deterministic suffix stemming.
+Verified across all 900 tickets in `data/raw/tickets.csv`: zero URLs, mentions, hashtags, order references, punctuation, or digits remain. `preprocess(s)` also removes English stop words (`sklearn.feature_extraction.text.ENGLISH_STOP_WORDS`) and applies deterministic suffix stemming.
 
 ### Sample Tickets: Original vs. Cleaned & Preprocessed
 
@@ -83,7 +83,7 @@ The dataset contains 900 tickets evenly balanced across 6 categories (80/20 stra
 
 ## 4. Classifier 1: TF-IDF + LogisticRegression
 
-- **Pipeline:** `TfidfVectorizer()` + `LogisticRegression(max_iter=1000, random_state=42)` fitted on train only; saved to [models/ticket_tfidf_v1.pkl](file:///e:/capstone%20masai/models/ticket_tfidf_v1.pkl).
+- **Pipeline:** `TfidfVectorizer()` + `LogisticRegression(max_iter=1000, random_state=42)` fitted on train only; saved to `models/ticket_tfidf_v1.pkl`.
 - **Test Macro-F1:** **0.9500** (Accuracy: **0.9500**, exceeds 0.85 threshold).
 
 ### Per-Class Test Metrics (Classifier 1)
@@ -115,7 +115,7 @@ The dataset contains 900 tickets evenly balanced across 6 categories (80/20 stra
 
 - **Embeddings:** `all-MiniLM-L6-v2` on `clean_text` (asserted 384 columns: `(720, 384)` train, `(180, 384)` test).
 - **Architecture:** `Linear(384, 128) -> ReLU -> Dropout(0.3) -> Linear(128, 64) -> ReLU -> Dropout(0.2) -> Linear(64, 6)` (raw logits).
-- **Training:** `nn.CrossEntropyLoss`, `Adam(lr=0.001, weight_decay=0.0001)`, 120 epochs, explicit 5-step loop; evaluated in `model.eval()` with `torch.no_grad()`. Saved to [models/ticket_mlp_v1.pt](file:///e:/capstone%20masai/models/ticket_mlp_v1.pt).
+- **Training:** `nn.CrossEntropyLoss`, `Adam(lr=0.001, weight_decay=0.0001)`, 120 epochs, explicit 5-step loop; evaluated in `model.eval()` with `torch.no_grad()`. Saved to `models/ticket_mlp_v1.pt`.
 - **Test Macro-F1:** **0.9777** (Accuracy: **0.9778**).
 
 ### Per-Class Test Metrics (Classifier 2)
@@ -161,7 +161,7 @@ The dataset contains 900 tickets evenly balanced across 6 categories (80/20 stra
 | Test Accuracy | 0.9500 (171/180) | **0.9778 (176/180)** |
 | Test Macro-F1 | 0.9500 | **0.9777** |
 | Test Errors | 9 | **4** |
-| Artifact | [models/ticket_tfidf_v1.pkl](file:///e:/capstone%20masai/models/ticket_tfidf_v1.pkl) | [models/ticket_mlp_v1.pt](file:///e:/capstone%20masai/models/ticket_mlp_v1.pt) |
+| Artifact | `models/ticket_tfidf_v1.pkl` | `models/ticket_mlp_v1.pt` |
 
 ### Misclassified Test Tickets (Error Analysis)
 

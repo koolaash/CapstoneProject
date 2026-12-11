@@ -40,15 +40,15 @@ Run the pipeline from the repository root in order:
    ```
 
 ## Repository layout
-- `data/raw/` — Raw synthetic orders, tickets, and care policy handbook
-- `data/processed/` — Cleaned datasets, feature tables, and policy vector store
-- `notebooks/` — Optional exploration notebooks
-- `src/` — Data pipeline, ML training, text triage, RAG, agent, and memory modules
-- `models/` — Saved models and `model_registry.md`
-- `prompts/` — Static prompt template for grounded care answers
-- `docs/` — Written audit, EDA, modelling, text, RAG, agent, and API reports
-- `tests/` — Automated verification tests (`test_copilot.py`)
-- `app.py` — FastAPI server (`/health`, `/predict-risk`, `/triage`, `/ask`)
+- `data/raw/`: Raw synthetic orders, tickets, and care policy handbook
+- `data/processed/`: Cleaned datasets, feature tables, and policy vector store
+- `notebooks/`: Optional exploration notebooks
+- `src/`: Data pipeline, ML training, text triage, RAG, agent, and memory modules
+- `models/`: Saved models and `model_registry.md`
+- `prompts/`: Static prompt template for grounded care answers
+- `docs/`: Written audit, EDA, modelling, text, RAG, agent, and API reports
+- `tests/`: Automated verification tests (`test_copilot.py`)
+- `app.py`: FastAPI server (`/health`, `/predict-risk`, `/triage`, `/ask`)
 
 ## Versions used
 - Python `3.10.11`
@@ -103,7 +103,7 @@ Run the pipeline from the repository root in order:
 
 ## Versioning
 - **Tracked in Git:** Source code (`src/*.py`, `app.py`), prompt templates (`prompts/`), documentation (`README.md`, `docs/*.md`), dependency manifests (`requirements.txt`), and lightweight metadata registries (`models/model_registry.md`, `models/ticket_classifier_meta.json`).
-- **Tracked in DVC (not raw Git):** Large or mutable data and binary model artifacts—`data/raw/*.csv`, `data/processed/*.csv`, `data/processed/policy_vectors.npy`, and serialized weights (`models/model_v1.pkl`, `models/model_v2.pkl`, `models/segmenter.pkl`, `models/ticket_tfidf_v1.pkl`, `models/ticket_mlp_v1.pt`).
+- **Tracked in DVC (not raw Git):** Large or mutable data and binary model artifacts: `data/raw/*.csv`, `data/processed/*.csv`, `data/processed/policy_vectors.npy`, and serialized weights (`models/model_v1.pkl`, `models/model_v2.pkl`, `models/segmenter.pkl`, `models/ticket_tfidf_v1.pkl`, `models/ticket_mlp_v1.pt`).
 - **Why code alone cannot reproduce a trained model:** Model weights, scalers, K-Means centroids, and feature-column alignments depend on the exact training data snapshot, row ordering, and preprocessing state (`data/processed/orders_model.csv`, `data/raw/tickets.csv`); running identical training code against a different data version yields different learned parameters and decision boundaries.
 
 ## Responsible AI checklist

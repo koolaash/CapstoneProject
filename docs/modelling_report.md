@@ -116,7 +116,7 @@ Using `Cost = FP * 15 + FN * 120` (INR) on the test set for the champion (`XGBoo
 | 9 | `restaurant_rating` | 0.0516 | 0.0278 ± 0.0101 |
 | 10 | `promised_eta_min` | 0.0490 | -0.0041 ± 0.0072 |
 
-**Business Sense:** Delivery lateness (`delay_ratio`, `delay_min`, `actual_delivery_min`) and `restaurant_rating` dominate both impurity and permutation importance, which aligns directly with food-delivery operations where late arrivals and lower-rated kitchens drive customer complaints and refund requests.  
+**Business Sense:** Delivery lateness (`delay_ratio`, `delay_min`, `actual_delivery_min`) and `restaurant_rating` dominate both impurity and permutation importance, which makes sense for food delivery because late arrivals and lower-rated kitchens drive complaints and refund requests.  
 **Features with No Real Signal on Test ROC AUC:** Among the top 10 impurity features, `value_per_item` (-0.0097), `delivery_distance_km` (-0.0072), `customer_tenure_days` (-0.0058), `promised_eta_min` (-0.0041), `order_value_inr` (-0.0001), and `avg_order_value_inr` (-0.0000) have zero or negative permutation importance, showing that impurity importance over-credits continuous high-cardinality variables that do not improve out-of-sample discrimination.
 
 ---

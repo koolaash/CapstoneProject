@@ -49,12 +49,12 @@
 ## 2. Cleaning & Feature Engineering Decisions
 
 ### Missing-Value Imputation
-- **`restaurant_rating` (169 missing):** Imputed with the **median (`4.1`)** because ratings are slightly left-skewed (`skew = -0.1368`) and bounded on `[2.5, 5.0]` in 0.1 increments; the median is robust to low-rating tails and preserves the discrete 0.1-step rating scale.
-- **`customer_age` (195 missing):** Imputed with the **median (`41.0`)** because it yields an exact whole-year age (unlike the fractional mean `40.87`) and remains insensitive to age distribution tails.
+- **`restaurant_rating` (169 missing):** Imputed with the **median (`4.1`)** because ratings are slightly left-skewed (`skew = -0.1368`) and bounded on `[2.5, 5.0]` in 0.1 steps; the median handles low-rating tails well and stays on the 0.1-step scale.
+- **`customer_age` (195 missing):** Imputed with the **median (`41.0`)** because it gives a whole-year age (unlike the fractional mean `40.87`) without being pulled by distribution tails.
 
 ### Outlier Flagging (`is_high_value_order`)
 - Using the `1.5 * IQR` rule on deduplicated `order_value_inr` (`Q1 = 245.0`, `Q3 = 429.0`, `IQR = 184.0`, upper bound `= 705.0`), **410 orders** are flagged as `is_high_value_order = True`.
-- These outliers are **flagged rather than deleted** because high-value orders (up to `8,874 INR`) represent legitimate bulk or group orders—deleting them would distort revenue totals, customer average order value, and refund-risk modeling for large baskets.
+- These outliers are **flagged rather than deleted** because high-value orders (up to `8,874 INR`) are valid bulk or group orders. Deleting them would skew revenue totals, customer average order value, and refund-risk predictions on large baskets.
 
 ### `distance_band` Bin Edges
 - `delivery_distance_km` spans `0.4 km` to `14.0 km`. Manual edges `[0.0, 2.5, 5.0, 8.0, inf]` with `include_lowest=True` and labels `["Short", "Medium", "Long", "Very Long"]` partition the full range with zero missing values (`Short`: 1,155, `Medium`: 1,668, `Long`: 898, `Very Long`: 279).
