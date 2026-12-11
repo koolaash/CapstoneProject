@@ -28,7 +28,7 @@ Verified across all 900 tickets in `data/raw/tickets.csv`: zero URLs, mentions, 
 | `verification` | `verificate` | `verification` |
 | `disappointed` | `disappoint` | `disappointed` (adj) / `disappoint` (verb) |
 
-**Why this choice suits customer-care routing:** Suffix stemming is fast, zero-dependency, and collapses morphological variants (`deliver`/`delivered`/`delivery`, `delay`/`delayed`, `leak`/`leaking`) into shared tokens for sparse TF-IDF features without requiring POS tagging, while Classifier 2 uses `clean_text` (un-stemmed natural phrasing) so the pretrained `all-MiniLM-L6-v2` transformer preserves full semantic context.
+Suffix stemming suits customer-care routing because it is fast, zero-dependency, and collapses morphological variants (`deliver`/`delivered`/`delivery`, `delay`/`delayed`, `leak`/`leaking`) into shared tokens for sparse TF-IDF features without requiring POS tagging. Classifier 2 instead uses `clean_text` (un-stemmed natural phrasing) so the pretrained `all-MiniLM-L6-v2` transformer preserves full semantic context.
 
 ---
 
@@ -83,8 +83,7 @@ The dataset contains 900 tickets evenly balanced across 6 categories (80/20 stra
 
 ## 4. Classifier 1: TF-IDF + LogisticRegression
 
-- **Pipeline:** `TfidfVectorizer()` + `LogisticRegression(max_iter=1000, random_state=42)` fitted on train only; saved to `models/ticket_tfidf_v1.pkl`.
-- **Test Macro-F1:** **0.9500** (Accuracy: **0.9500**, exceeds 0.85 threshold).
+The `TfidfVectorizer()` + `LogisticRegression(max_iter=1000, random_state=42)` pipeline was fitted on train only and saved to `models/ticket_tfidf_v1.pkl`. On the test set, it reaches 0.9500 macro-F1 (Accuracy: 0.9500, above the 0.85 threshold).
 
 ### Per-Class Test Metrics (Classifier 1)
 
@@ -116,7 +115,8 @@ The dataset contains 900 tickets evenly balanced across 6 categories (80/20 stra
 - **Embeddings:** `all-MiniLM-L6-v2` on `clean_text` (asserted 384 columns: `(720, 384)` train, `(180, 384)` test).
 - **Architecture:** `Linear(384, 128) -> ReLU -> Dropout(0.3) -> Linear(128, 64) -> ReLU -> Dropout(0.2) -> Linear(64, 6)` (raw logits).
 - **Training:** `nn.CrossEntropyLoss`, `Adam(lr=0.001, weight_decay=0.0001)`, 120 epochs, explicit 5-step loop; evaluated in `model.eval()` with `torch.no_grad()`. Saved to `models/ticket_mlp_v1.pt`.
-- **Test Macro-F1:** **0.9777** (Accuracy: **0.9778**).
+
+Test macro-F1 is 0.9777 (Accuracy: 0.9778).
 
 ### Per-Class Test Metrics (Classifier 2)
 
@@ -147,7 +147,7 @@ The dataset contains 900 tickets evenly balanced across 6 categories (80/20 stra
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | **Loss** | 1.7332 | 1.5863 | 1.3073 | 0.9200 | 0.5818 | 0.3727 | 0.2498 | 0.1762 | 0.1556 | 0.1309 | 0.1105 | 0.0930 |
 
-**Overfitting Assessment:** Training loss decreases smoothly from 1.7332 at epoch 10 to 0.0930 at epoch 120 while test macro-F1 reaches 0.9777 (only 4 misclassifications out of 180 test tickets), indicating strong generalization without harmful overfitting. Dropout (0.3 and 0.2) and L2 weight decay (`1e-4`) prevent the MLP from memorizing idiosyncratic phrasing in the 720-ticket training set.
+On overfitting, training loss decreases smoothly from 1.7332 at epoch 10 to 0.0930 at epoch 120 while test macro-F1 reaches 0.9777 (only 4 misclassifications out of 180 test tickets), indicating strong generalization without harmful overfitting. Dropout (0.3 and 0.2) and L2 weight decay (`1e-4`) prevent the MLP from memorizing idiosyncratic phrasing in the 720-ticket training set.
 
 ---
 
@@ -177,4 +177,4 @@ The dataset contains 900 tickets evenly balanced across 6 categories (80/20 stra
 
 ### Choice of Classifier for Parts E & F
 
-**Chosen Classifier:** **Classifier 2 (`all-MiniLM-L6-v2` + PyTorch MLP)**. It achieves higher test macro-F1 (**0.9777** vs. **0.9500**), achieves 100% F1 on `late_delivery`, and makes less than half as many errors (4 vs. 9) because dense semantic embeddings generalize better across multi-clause and paraphrased customer complaints. Verified `classify_ticket("my order has not arrived and it is late")` returns `('late_delivery', 0.9903)`.
+We chose **Classifier 2 (`all-MiniLM-L6-v2` + PyTorch MLP)** for Parts E & F. It achieves higher test macro-F1 (0.9777 vs. 0.9500), achieves 100% F1 on `late_delivery`, and makes less than half as many errors (4 vs. 9) because dense semantic embeddings generalize better across multi-clause and paraphrased customer complaints. Verified `classify_ticket("my order has not arrived and it is late")` returns `('late_delivery', 0.9903)`.
