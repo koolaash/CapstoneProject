@@ -23,9 +23,7 @@
 
 ## 2. Manual Cosine Similarity Verification
 
-- `cosine_sim(a, b)` in `src/rag.py` computes $\frac{a \cdot b}{\|a\|\|b\|}$ manually with NumPy dot product and L2 norms.
-- Verified against `sklearn.metrics.pairwise.cosine_similarity` across all $12 \times 12 = 144$ section vector pairs ($\ge 20$ required).
-- **Largest absolute difference**: **`2.38e-07`** (within the `1e-6` tolerance).
+`cosine_sim(a, b)` in `src/rag.py` computes $\frac{a \cdot b}{\|a\|\|b\|}$ manually with NumPy dot product and L2 norms. It matches `sklearn.metrics.pairwise.cosine_similarity` across all $12 \times 12 = 144$ section vector pairs ($\ge 20$ required), with a largest absolute difference of `2.38e-07` (within the `1e-6` tolerance).
 
 ---
 
@@ -56,13 +54,13 @@
 
 ### Vocabulary-Gap & Failure Explanations
 
-- **Keyword baseline failures (5/12 missed at top-1)**:
-  - *Q03 ("forgot raita")*: `P03` uses `"missing or incorrect item"`, not `"forgot"` or `"raita"`; keyword overlap matched `P07` on generic words (`"order"`, `"restaurant"`).
-  - *Q05 ("UPI debited")*: `P05` uses `"money is deducted"`, whereas `"UPI"` appears literally in `P02` (`"UPI refunds"`), giving `P02` 3 overlapping tokens vs. 2 for `P05`.
-  - *Q10 ("app freezes cart")*: `P10` uses the inflected form `"freezing"`, so exact-token matching missed `"freezes"` and fell back to `P01` on `"order"`.
-  - *Q06 & Q12*: Ties on generic terms (`"order"`, `"days"`) pushed `P01`/`P02` ahead of `P06`/`P12`.
-- **Fixed-size chunker failures (3/12 missed at top-1)**:
-  - Splitting `P04` across `F04`/`F05` and `P05` across `F05`/`F06` diluted their semantic signal, causing Q03 (`F08` -> `P07`), Q04 (`F02` -> `P02`), and Q05 (`F07` -> `P06`/`P07`) to rank other chunks higher.
+The keyword baseline missed 5/12 queries at top-1:
+- *Q03 ("forgot raita")*: `P03` uses `"missing or incorrect item"`, not `"forgot"` or `"raita"`; keyword overlap matched `P07` on generic words (`"order"`, `"restaurant"`).
+- *Q05 ("UPI debited")*: `P05` uses `"money is deducted"`, whereas `"UPI"` appears literally in `P02` (`"UPI refunds"`), giving `P02` 3 overlapping tokens vs. 2 for `P05`.
+- *Q10 ("app freezes cart")*: `P10` uses the inflected form `"freezing"`, so exact-token matching missed `"freezes"` and fell back to `P01` on `"order"`.
+- *Q06 & Q12*: Ties on generic terms (`"order"`, `"days"`) pushed `P01`/`P02` ahead of `P06`/`P12`.
+
+The fixed-size chunker missed 3/12 at top-1 because splitting `P04` across `F04`/`F05` and `P05` across `F05`/`F06` diluted their semantic signal. That caused Q03 (`F08` -> `P07`), Q04 (`F02` -> `P02`), and Q05 (`F07` -> `P06`/`P07`) to rank other chunks higher.
 
 ---
 
@@ -76,9 +74,9 @@
 | Recommend a good laptop under 60000 rupees | P10 | 0.1381 | `No policy found for this question.` |
 | How do I invest in mutual funds? | P02 | 0.0462 | `No policy found for this question.` |
 
-- **Score separation**: Lowest in-scope top-1 score is **0.4246** (`Q04 -> P04`); highest out-of-scope top-1 score is **0.1381** (`laptop`).
-- **Chosen `MIN_SCORE = 0.30`** (in `src/llm.py`): Sits cleanly in the `[0.1381, 0.4246]` margin with >0.12 buffer on both sides.
-- **Verification**: **12/12** in-scope queries return an answer under 80 words ending with the exact expected policy citation (`[P01]`..`[P12]`), and **3/3** out-of-scope queries return `No policy found for this question.`.
+The lowest in-scope top-1 score is 0.4246 (`Q04 -> P04`) and the highest out-of-scope top-1 score is 0.1381 (`laptop`), so `MIN_SCORE = 0.30` in `src/llm.py` sits in the `[0.1381, 0.4246]` margin with >0.12 buffer on both sides.
+
+With that cutoff, 12/12 in-scope queries return an answer under 80 words ending with the exact expected policy citation (`[P01]`..`[P12]`), and 3/3 out-of-scope queries return `No policy found for this question.`.
 
 ---
 
