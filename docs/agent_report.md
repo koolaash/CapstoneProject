@@ -65,9 +65,8 @@ Final `key_facts`: `{'name': 'Aarav', 'city': 'Pune', 'order_id': 'ORD000266'}`.
 
 ## 5. Single Agent vs. Several Agents
 
-A single Care agent with deterministic routing and shared session memory is well suited for this domain because every customer turn shares one conversation buffer, one `key_facts` dictionary, and one vector memory store.
-Using a single Perceive-Reason-Act-Observe loop avoids inter-agent handoff latency, duplicate model loading, and state synchronization bugs across turns.
-Multi-agent architectures become worthwhile only when sub-tasks require distinct permissions, parallel external I/O, or specialized reasoning (for example, an independent fraud/refund-escalation reviewer or a separate technical-triage agent).
-Even then, splitting a simple lookup-and-policy flow across multiple agents adds orchestration overhead, extra token cost, and harder-to-debug traces.
-Here, keeping order lookup, Policy P01 compensation, refund-risk scoring, and policy RAG as plain Python tools under one agent preserves full auditability via `trace`.
-In production, we would keep a single primary Care agent for low-latency Tier-1 resolution and delegate only high-risk escalations (`is_high_risk=True` under Policy P12) to a specialized human-in-the-loop review workflow.
+A single Care agent with deterministic routing works best here because every turn shares one conversation buffer, one `key_facts` dictionary, and one vector memory store. Running one Perceive-Reason-Act-Observe loop avoids inter-agent handoff latency, duplicate model loading, and state sync bugs across turns.
+
+Multi-agent setups only pay off when sub-tasks need separate permissions, parallel external I/O, or specialized reasoning (for example, an independent fraud/refund-escalation reviewer or a separate technical-triage agent). Even then, splitting a simple lookup-and-policy flow adds orchestration overhead, extra token cost, and harder-to-debug traces.
+
+Keeping order lookup, Policy P01 compensation, refund-risk scoring, and policy RAG as plain Python tools under one agent keeps `trace` fully auditable. In production, we'd keep one primary Care agent for low-latency Tier-1 resolution, and send only `is_high_risk=True` cases (Policy P12) to a human-in-the-loop review workflow.
