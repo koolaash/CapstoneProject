@@ -127,4 +127,4 @@ Among the top 10 impurity features, `value_per_item` (-0.0097), `delivery_distan
 
 ## 6. Model Registry & Inference Verification
 
-Both versions (`v1`: `LogisticRegression`, `v2`: **XGBoost (Tuned)**) are logged in `models/model_registry.md`. On 20 cleaned orders, `predict_batch` and `predict_one` in `src/predict.py` match with a maximum absolute probability difference of `0.000e+00` (well within `1e-9`).
+Both versions (`v1`: `LogisticRegression`, `v2`: `XGBoost (Tuned)`) are logged in `models/model_registry.md`. On 20 cleaned orders, `predict_batch` and `predict_one` in `src/predict.py` match with a maximum absolute probability difference of `0.000e+00` (well within `1e-9`).
