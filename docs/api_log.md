@@ -8,7 +8,7 @@ Start the FastAPI service locally from the repository root:
 uvicorn app:app --host 127.0.0.1 --port 8000
 ```
 
-All endpoints below were exercised against the live local `uvicorn` process (`127.0.0.1:8000`), and the server was stopped cleanly after capturing responses and latencies.
+All endpoints below were tested against the live local `uvicorn` process (`127.0.0.1:8000`), and the server was stopped cleanly after capturing responses and latencies.
 
 ---
 
