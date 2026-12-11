@@ -15,15 +15,19 @@ from src.rag import retrieve
 ORDER_ID_PATTERN = re.compile(r"^ORD\d{6}$")
 
 _ORDERS_DF_CACHE: pd.DataFrame | None = None
+_ORDERS_BY_ID_CACHE: dict[str, dict[str, Any]] | None = None
 
 
 def _load_orders_df(orders_path: str | Path = CLEAN_ORDERS_PATH) -> pd.DataFrame:
-    """Load and cache the cleaned orders DataFrame."""
-    global _ORDERS_DF_CACHE
+    """Load and cache the cleaned orders DataFrame and order_id index."""
+    global _ORDERS_DF_CACHE, _ORDERS_BY_ID_CACHE
     if _ORDERS_DF_CACHE is None or Path(orders_path) != CLEAN_ORDERS_PATH:
         df = pd.read_csv(orders_path)
         if Path(orders_path) == CLEAN_ORDERS_PATH:
             _ORDERS_DF_CACHE = df
+            _ORDERS_BY_ID_CACHE = {
+                row["order_id"]: row for row in df.to_dict(orient="records")
+            }
         return df
     return _ORDERS_DF_CACHE
 
@@ -41,8 +45,10 @@ def _validate_order_id(order_id: Any) -> str | None:
 def _lookup_order_row(
     order_id: str, orders_path: str | Path = CLEAN_ORDERS_PATH
 ) -> dict[str, Any] | None:
-    """Look up a single order row as a dict by exact order_id."""
+    """Look up a single order row as a dict by exact order_id (O(1) when cached)."""
     df = _load_orders_df(orders_path)
+    if Path(orders_path) == CLEAN_ORDERS_PATH and _ORDERS_BY_ID_CACHE is not None:
+        return _ORDERS_BY_ID_CACHE.get(order_id)
     matches = df[df["order_id"] == order_id]
     if matches.empty:
         return None

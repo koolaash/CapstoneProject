@@ -20,21 +20,45 @@ MODEL_PATHS = {
 CUSTOMER_SEGMENTS_PATH = Path("data/processed/customer_segments.csv")
 SEGMENTER_PATH = Path("models/segmenter.pkl")
 
+_MODEL_CACHE: dict[str, dict[str, Any]] = {}
+_SEGMENT_MAP_CACHE: dict[str, str] | None = None
+_SEGMENTER_CACHE: dict[str, Any] | None = None
+
 
 def load_model(version: str = "v2") -> dict[str, Any]:
-    """Load a saved model artifact ('v1' or 'v2') via joblib."""
+    """Load and cache a saved model artifact ('v1' or 'v2') via joblib."""
     if version not in MODEL_PATHS:
         raise ValueError(f"Unsupported model version '{version}'. Choose from {list(MODEL_PATHS)}.")
-    return joblib.load(MODEL_PATHS[version])
+    if version not in _MODEL_CACHE:
+        _MODEL_CACHE[version] = joblib.load(MODEL_PATHS[version])
+    return _MODEL_CACHE[version]
+
+
+def _get_segment_map() -> dict[str, str]:
+    """Load and cache customer_id -> segment mapping."""
+    global _SEGMENT_MAP_CACHE
+    if _SEGMENT_MAP_CACHE is None:
+        seg_df = pd.read_csv(CUSTOMER_SEGMENTS_PATH)
+        _SEGMENT_MAP_CACHE = dict(zip(seg_df["customer_id"], seg_df["segment"]))
+    return _SEGMENT_MAP_CACHE
+
+
+def _get_segmenter() -> dict[str, Any]:
+    """Load and cache the fitted K-Means segmenter bundle."""
+    global _SEGMENTER_CACHE
+    if _SEGMENTER_CACHE is None:
+        _SEGMENTER_CACHE = joblib.load(SEGMENTER_PATH)
+    return _SEGMENTER_CACHE
 
 
 def _attach_segments(df: pd.DataFrame) -> pd.DataFrame:
-    """Attach customer segment by lookup in customer_segments.csv (with segmenter fallback)."""
-    seg_lookup = pd.read_csv(CUSTOMER_SEGMENTS_PATH)
-    merged = df.merge(seg_lookup, on="customer_id", how="left")
+    """Attach customer segment by cached lookup in customer_segments.csv (with segmenter fallback)."""
+    merged = df.copy()
+    seg_map = _get_segment_map()
+    merged["segment"] = merged["customer_id"].map(seg_map)
 
     if merged["segment"].isna().any():
-        segmenter = joblib.load(SEGMENTER_PATH)
+        segmenter = _get_segmenter()
         missing_mask = merged["segment"].isna()
         X_seg = merged.loc[missing_mask, segmenter["features"]]
         X_seg_scaled = segmenter["scaler"].transform(X_seg)

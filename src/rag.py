@@ -171,19 +171,32 @@ def build_and_save_store(
     return store
 
 
+_DEFAULT_STORE: dict[str, Any] | None = None
+
+
 def load_store(
     meta_path: Path = STORE_META_PATH,
     vectors_path: Path = STORE_VECTORS_PATH,
 ) -> dict[str, Any]:
-    """Load persisted policy store, building it first if files are missing."""
+    """Load persisted policy store, caching the default store in memory."""
+    global _DEFAULT_STORE
     meta_path = Path(meta_path)
     vectors_path = Path(vectors_path)
+    is_default = meta_path == STORE_META_PATH and vectors_path == STORE_VECTORS_PATH
+    if is_default and _DEFAULT_STORE is not None:
+        return _DEFAULT_STORE
     if not meta_path.exists() or not vectors_path.exists():
-        return build_and_save_store(meta_path=meta_path, vectors_path=vectors_path)
+        store = build_and_save_store(meta_path=meta_path, vectors_path=vectors_path)
+        if is_default:
+            _DEFAULT_STORE = store
+        return store
     chunks = json.loads(meta_path.read_text(encoding="utf-8"))
     vectors = np.load(vectors_path)
     assert vectors.ndim == 2 and vectors.shape[1] == EMBEDDING_DIM
-    return {"chunks": chunks, "vectors": vectors}
+    store = {"chunks": chunks, "vectors": vectors}
+    if is_default:
+        _DEFAULT_STORE = store
+    return store
 
 
 def retrieve(

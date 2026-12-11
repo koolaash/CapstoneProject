@@ -203,7 +203,9 @@ class TicketMLP(nn.Module):
 def _get_embedder() -> SentenceTransformer:
     global _CACHED_EMBEDDER
     if _CACHED_EMBEDDER is None:
-        _CACHED_EMBEDDER = SentenceTransformer(EMBEDDING_MODEL_NAME)
+        from src.rag import get_embedding_model
+
+        _CACHED_EMBEDDER = get_embedding_model()
     return _CACHED_EMBEDDER
 
 
