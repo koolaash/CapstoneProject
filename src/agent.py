@@ -60,11 +60,6 @@ def _find_malformed_order_ids(message: str) -> list[str]:
     return malformed
 
 
-def _is_memory_question(lower_msg: str) -> bool:
-    """Return True if the user is asking about prior turns or stored facts."""
-    return any(kw in lower_msg for kw in _MEMORY_KEYWORDS)
-
-
 def _is_greeting_only(lower_msg: str) -> bool:
     """Return True if the message is a pure greeting/introduction without a question."""
     has_intro = ("i am " in lower_msg or "my name is " in lower_msg) and "?" not in lower_msg
@@ -137,7 +132,7 @@ def run_agent(message: str, session: Memory | None = None) -> dict[str, Any]:
     chunks: list[dict[str, str]] = []
     history_items = _build_memory_history(session, recalled)
 
-    if _is_memory_question(lower_msg):
+    if any(kw in lower_msg for kw in _MEMORY_KEYWORDS):
         # Put [MEMORY] first so mock_llm answers from stored facts or recalled turns.
         if "ask" in lower_msg or "earlier" in lower_msg or "before" in lower_msg:
             if recalled:

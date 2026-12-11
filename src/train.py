@@ -56,15 +56,15 @@ def prepare_features(
     df: pd.DataFrame, feature_columns: list[str] | None = None
 ) -> pd.DataFrame:
     """Prepare numeric model feature matrix from orders_model DataFrame."""
-    work = df.copy()
-    if "is_high_value_order" in work.columns:
-        work["is_high_value_order"] = work["is_high_value_order"].astype(int)
+    encoded_df = df.copy()
+    if "is_high_value_order" in encoded_df.columns:
+        encoded_df["is_high_value_order"] = encoded_df["is_high_value_order"].astype(int)
 
-    if "segment" in work.columns:
-        work = pd.get_dummies(work, columns=["segment"], dtype=int)
+    if "segment" in encoded_df.columns:
+        encoded_df = pd.get_dummies(encoded_df, columns=["segment"], dtype=int)
 
-    cols_to_drop = [c for c in DROP_COLS if c in work.columns]
-    X = work.drop(columns=cols_to_drop)
+    cols_to_drop = [c for c in DROP_COLS if c in encoded_df.columns]
+    X = encoded_df.drop(columns=cols_to_drop)
 
     if feature_columns is not None:
         X = X.reindex(columns=feature_columns, fill_value=0)

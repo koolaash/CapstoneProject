@@ -73,11 +73,11 @@ def _build_model_matrix(
     raw_orders: pd.DataFrame, feature_columns: list[str]
 ) -> pd.DataFrame:
     """Run Part A feature engineering, segment lookup, and column alignment."""
-    work = raw_orders.copy()
-    if "refund_requested" not in work.columns:
-        work["refund_requested"] = 0
+    orders_df = raw_orders.copy()
+    if "refund_requested" not in orders_df.columns:
+        orders_df["refund_requested"] = 0
 
-    feat_df = build_features(work, output_path=None)
+    feat_df = build_features(orders_df, output_path=None)
     feat_df = _attach_segments(feat_df)
     return prepare_features(feat_df, feature_columns=feature_columns)
 
