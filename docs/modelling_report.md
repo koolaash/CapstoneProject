@@ -44,7 +44,7 @@ Accuracy is a poor metric here because the dataset is heavily imbalanced (~89.4%
 
 ### 2.2 Untuned Baseline Models
 
-**LogisticRegression (Standardised on Train Only) — Test Confusion Matrix:**
+**LogisticRegression (Standardised on Train Only) - Test Confusion Matrix:**
 
 | Actual \ Predicted | Predicted 0 (No Refund) | Predicted 1 (Refund) |
 |---|---:|---:|
@@ -127,9 +127,9 @@ Using `Cost = FP * 15 + FN * 120` (INR) on the test set for the champion (`XGBoo
 |---|---:|---:|---:|---:|---:|
 | **Metro** | 634 | 67 | 0.1136 (11.36%) | 0.4328 | 0.4028 |
 | **Tier-2** | 166 | 18 | 0.1807 (18.07%) | 0.5556 | 0.3333 |
-| **Absolute Gap** | — | — | **0.0672** (6.72 pp) | **0.1227** (12.27 pp) | **0.0694** (6.94 pp) |
+| **Absolute Gap** | - | - | **0.0672** (6.72 pp) | **0.1227** (12.27 pp) | **0.0694** (6.94 pp) |
 
-**Assessment & Mitigation:** Tier-2 orders are flagged as risky at a higher rate (+6.72 pp) with higher recall (+12.27 pp) and lower precision (-6.94 pp) than Metro orders; while a 12.27 pp recall gap warrants attention, these gaps are **indicative only** because Tier-2 has only 166 test orders and 18 positives. A concrete mitigation is to apply group-specific threshold calibration (or post-processing equalized-odds calibration) across `city_tier` on a validation set so recall and false-positive rates remain balanced without degrading overall cost.
+**Assessment & Fix:** Tier-2 orders are flagged as risky more often (+6.72 pp) with higher recall (+12.27 pp) and lower precision (-6.94 pp) than Metro orders. A 12.27 pp recall gap is worth watching, though these numbers are indicative only because Tier-2 has just 166 test orders and 18 positives. If it holds up on more data, we can tune separate thresholds per `city_tier` on a validation split to balance recall and false-positive rates.
 
 ---
 

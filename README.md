@@ -65,20 +65,20 @@ Run the pipeline from the repository root in order:
 
 ## Results summary
 
-### Part B — Refund-Risk Champion (`XGBoost (Tuned)`, `models/model_v2.pkl`)
+### Part B: Refund-Risk Champion (`XGBoost (Tuned)`, `models/model_v2.pkl`)
 | Evaluation Setting | ROC AUC | Precision | Recall | F1 | Total Cost (INR) |
 |---|---:|---:|---:|---:|---:|
-| 5-Fold Stratified CV (Train) | **0.7672 ± 0.0300** | — | — | — | — |
+| 5-Fold Stratified CV (Train) | **0.7672 ± 0.0300** | - | - | - | - |
 | Test Set (`threshold = 0.50`) | **0.7814** | 1.0000 | 0.2000 | 0.3333 | 8,160 |
 | Test Set (`RISK_THRESHOLD = 0.20`) | 0.7814 | 0.3824 | 0.4588 | **0.4171** | **6,465** |
 
-### Part C — Ticket Triage Classifiers (`docs/text_report.md`)
+### Part C: Ticket Triage Classifiers (`docs/text_report.md`)
 | Classifier | Test Macro-F1 | Test Accuracy |
 |---|---:|---:|
 | Classifier 1: TF-IDF + LogisticRegression (`models/ticket_tfidf_v1.pkl`) | 0.9500 | 0.9500 |
 | Classifier 2: `all-MiniLM-L6-v2` + PyTorch MLP (`models/ticket_mlp_v1.pt`, chosen) | **0.9777** | **0.9778** |
 
-### Part D — Policy Retrieval (`docs/rag_report.md`, 12 In-Scope Queries)
+### Part D: Policy Retrieval (`docs/rag_report.md`, 12 In-Scope Queries)
 | Method | Hit@1 | Hit@3 |
 |---|---:|---:|
 | **Section Chunker + `all-MiniLM-L6-v2`** | **12/12 (100.0%)** | **12/12 (100.0%)** |
@@ -89,7 +89,7 @@ Run the pipeline from the repository root in order:
 - **Intended use:** Support tool for customer care teams: flagging high refund-risk orders (`/predict-risk`), routing incoming support tickets into 6 queues (`/triage`), and answering policy or order-status questions with `[Pxx]` citations (`/ask`).
 - **Synthetic data statement:** All orders (`4,080` raw / `4,000` cleaned), support tickets (`900`), and care policies (`P01`–`P12`) are synthetically generated (`src/generate_data.py`) and contain no real customer records.
 - **Metrics:** Refund-risk champion `XGBoost (Tuned)` achieves `0.7672 ± 0.0300` 5-fold CV ROC AUC, `0.7814` test ROC AUC, and `6,465` INR minimum test cost at `RISK_THRESHOLD = 0.2` (`0.4588` recall, `0.3824` precision); ticket classifier `all-MiniLM-L6-v2` + MLP achieves `0.9777` test macro-F1; section-based RAG achieves `12/12 (100.0%)` Hit@1 and Hit@3.
-- **Part B fairness findings (`docs/modelling_report.md` Section 5):** Evaluated across `city_tier` at `RISK_THRESHOLD = 0.2`: Metro (`n=634`, 67 positives) has demographic parity `0.1136`, recall `0.4328`, precision `0.4028`; Tier-2 (`n=166`, 18 positives) has demographic parity `0.1807`, recall `0.5556`, precision `0.3333` (absolute gaps: `6.72 pp` demographic parity, `12.27 pp` recall, `6.94 pp` precision). Gaps are indicative only due to the small Tier-2 positive count (`18`) and should be mitigated with group-specific threshold or equalized-odds calibration on a validation split.
+- **Part B fairness findings (`docs/modelling_report.md` Section 5):** Evaluated across `city_tier` at `RISK_THRESHOLD = 0.2`. Metro (`n=634`, 67 positives) has demographic parity `0.1136`, recall `0.4328`, precision `0.4028`. Tier-2 (`n=166`, 18 positives) has demographic parity `0.1807`, recall `0.5556`, precision `0.3333` (absolute gaps: `6.72 pp` demographic parity, `12.27 pp` recall, `6.94 pp` precision). Those gaps are indicative only because Tier-2 only has `18` positive test orders. To fix this in production, we would calibrate thresholds per `city_tier` on a validation split.
 - **Known limitations:** `RISK_THRESHOLD = 0.2` was selected directly on the test set (optimistic bias); `src/agent.py` uses a deterministic `mock_llm` rather than a live generative LLM; and multi-issue tickets can be misrouted toward the stronger secondary clause.
 - **Human-oversight rule:** Predictions where `is_high_risk` is `true` (`risk_probability >= 0.2`) or any automated compensation/refund recommendation from `/ask` are advisory only. A human care specialist must review the order before approving payouts, account blocks, or escalations.
 
@@ -110,7 +110,7 @@ Run the pipeline from the repository root in order:
 | # | Criterion | Status | Evidence / Reason |
 |---:|---|---|---|
 | 1 | Data representativeness | `not met` | Dataset is 100% synthetic (`src/generate_data.py`), and Tier-2 has only `166` test orders (`18` positives), so it does not fully represent live production traffic. |
-| 2 | Missing data and outliers handled | `met` | Cleaned orders pipeline (`data/processed/orders_clean.csv`, `src/features.py`) enforces zero missing values; `clean_text` (`docs/text_report.md` Section 1) strips noisy URLs, mentions, and digits. |
+| 2 | Missing data and outliers handled | `met` | Cleaned orders (`data/processed/orders_clean.csv`, `src/features.py`) have zero missing values; `clean_text` (`docs/text_report.md` Section 1) strips URLs, mentions, and digits. |
 | 3 | Bias evaluated on all groups | `not met` | Fairness was audited across `city_tier` (`docs/modelling_report.md` Section 5), but not across all sensitive/customer attributes (`customer_age`, `membership_level`, `city`). |
 | 4 | Stability under cross-validation | `met` | 5-fold stratified CV ROC AUC (`mean ± std`) is reported for all Part B models (`docs/modelling_report.md` Section 2.2–2.3; champion `0.7672 ± 0.0300`). |
 | 5 | Explainability | `met` | L1/L2 feature selection, Random Forest impurity & permutation importance (`docs/modelling_report.md` Section 4), and `[Pxx]` policy citations + tool `trace` (`src/agent.py`, `docs/api_log.md`). |

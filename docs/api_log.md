@@ -30,7 +30,7 @@ All endpoints below were exercised against the live local `uvicorn` process (`12
 
 ### 2.2 `POST /predict-risk`
 
-#### Call 1 — Valid Cleaned Order (`ORD001627`, 24 min delay)
+#### Call 1: Valid Cleaned Order (`ORD001627`, 24 min delay)
 - **Status:** `200 OK`
 - **Response Time:** `130.40 ms`
 - **Request:**
@@ -68,7 +68,7 @@ All endpoints below were exercised against the live local `uvicorn` process (`12
 }
 ```
 
-#### Call 2 — Valid Severely Delayed Order (`ORD999001`, 65 min delay)
+#### Call 2: Valid Severely Delayed Order (`ORD999001`, 65 min delay)
 - **Status:** `200 OK`
 - **Response Time:** `26.60 ms`
 - **Request:**
@@ -106,7 +106,7 @@ All endpoints below were exercised against the live local `uvicorn` process (`12
 }
 ```
 
-#### Call 3 — Invalid Payload (Blank `order_id` & Missing Required Order Fields)
+#### Call 3: Invalid Payload (Blank `order_id` & Missing Required Order Fields)
 - **Status:** `422 Unprocessable Entity`
 - **Response Time:** `2.69 ms`
 - **Request:**
@@ -141,7 +141,7 @@ All endpoints below were exercised against the live local `uvicorn` process (`12
 
 ### 2.3 `POST /triage`
 
-#### Call 1 — Valid Late Delivery Ticket (includes cold model load)
+#### Call 1: Valid Late Delivery Ticket (includes cold model load)
 - **Status:** `200 OK`
 - **Response Time:** `1530.28 ms`
 - **Request:**
@@ -158,7 +158,7 @@ All endpoints below were exercised against the live local `uvicorn` process (`12
 }
 ```
 
-#### Call 2 — Valid Payment Failure Ticket (warm model)
+#### Call 2: Valid Payment Failure Ticket (warm model)
 - **Status:** `200 OK`
 - **Response Time:** `44.58 ms`
 - **Request:**
@@ -175,7 +175,7 @@ All endpoints below were exercised against the live local `uvicorn` process (`12
 }
 ```
 
-#### Call 3 — Invalid Payload (Whitespace-Only `ticket_text`)
+#### Call 3: Invalid Payload (Whitespace-Only `ticket_text`)
 - **Status:** `422 Unprocessable Entity`
 - **Response Time:** `2.34 ms`
 - **Request:**
@@ -203,7 +203,7 @@ All endpoints below were exercised against the live local `uvicorn` process (`12
 
 ### 2.4 `POST /ask`
 
-#### Call 1 — Valid Order Lookup + Delay Compensation + Refund Risk (`session_id = "sess-demo-1"`)
+#### Call 1: Valid Order Lookup + Delay Compensation + Refund Risk (`session_id = "sess-demo-1"`)
 - **Status:** `200 OK`
 - **Response Time:** `101.55 ms`
 - **Request:**
@@ -259,7 +259,7 @@ All endpoints below were exercised against the live local `uvicorn` process (`12
 }
 ```
 
-#### Call 2 — Valid Multi-Turn Memory Follow-Up (`session_id = "sess-demo-1"`, after intro `"Hello, I am Asha from Pune."`)
+#### Call 2: Valid Multi-Turn Memory Follow-Up (`session_id = "sess-demo-1"`, after intro `"Hello, I am Asha from Pune."`)
 - **Status:** `200 OK`
 - **Response Time:** `34.39 ms`
 - **Request:**
@@ -277,7 +277,7 @@ All endpoints below were exercised against the live local `uvicorn` process (`12
 }
 ```
 
-#### Call 3 — Invalid Payload (Whitespace-Only `message`)
+#### Call 3: Invalid Payload (Whitespace-Only `message`)
 - **Status:** `422 Unprocessable Entity`
 - **Response Time:** `1.83 ms`
 - **Request:**
@@ -314,7 +314,7 @@ Evaluated with `model_v2` (`models/model_v2.pkl`) on cleaned orders from `data/p
 | Batch (`predict_batch`) | 1 vectorized call over all 4,000 orders | 0.0564 s | 0.0141 ms |
 
 - **Per-order speedup:** Batch inference is **854.3x** faster per order (`0.0141 ms` vs. `12.045 ms`) because `predict_batch` runs vectorized pandas and XGBoost operations over all 4,000 rows in one pass, whereas `predict_one` pays single-row DataFrame construction and feature-engineering overhead on each call (even with model and segment maps cached in memory).
-- **In-memory parity check:** Comparing `predict_batch` against `predict_one` on 20 orders yielded a maximum absolute probability difference of **`0.000e+00`** (strictly `< 1e-9`).
+- **In-memory parity check:** Comparing `predict_batch` against `predict_one` on 20 orders gave a maximum absolute probability difference of **`0.000e+00`** (well below `1e-9`).
 
 ### Care Use Cases by Serving Mode
 
